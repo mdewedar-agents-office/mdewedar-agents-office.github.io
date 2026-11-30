@@ -22,11 +22,13 @@ for k in ('work', 'pending', 'positions', 'goals'):
 if 'outputs' in new:
     o = {(x['agent'], x['title'], x.get('ts')): x for x in cur.get('outputs', []) + new['outputs']}
     cur['outputs'] = sorted(o.values(), key=lambda x: x.get('ts', ''), reverse=True)[:100]
+#   decisions:list of {id, decision: approve|reject, comment, ts, status} merged by id (after the company handled it)
+#   pending items for videos: {id, type:'video', title, detail, from, preview(optional URL), ts, status:'waiting'}
 #   goals:    list of {agent, goal, progress 0-100 or null, week}     REPLACES
 #   ideas:    list of {id, title, status: proposed|approved|in_work|rejected, ts, note}  merged by id
 #   meetings: list of {ts, title, with:[ids], decisions:[text]}     APPENDED (dedupe by ts+title, keep 60)
 #   qa:       list of {id, question, answer, ts}  merged by id (answer fills the page's Ask tab; question ids come from the ntfy topic)
-for k, key in (('ideas', 'id'), ('qa', 'id')):
+for k, key in (('ideas', 'id'), ('qa', 'id'), ('decisions', 'id')):
     if k in new:
         d = {x[key]: x for x in cur.get(k, [])}
         for x in new[k]: d[x[key]] = x
