@@ -51,6 +51,12 @@ h3{margin:14px 2px 8px;font-size:14px;color:var(--gold2)}
 .logrow{display:flex;gap:10px;align-items:flex-start;background:var(--navy2);border:1px solid var(--navy3);border-radius:14px;padding:10px 12px;margin-bottom:8px}.logrow>div{flex:1}.logrow .dot{width:11px;height:11px;border-radius:50%;margin-top:5px;flex:none}.lg-st{font-size:12px;font-weight:700}.lg-tx{font-size:13px;color:var(--mut);margin-top:2px}.logrow .tm{font-size:11px;color:var(--mut);white-space:nowrap}
 #v-log h3{color:var(--gold2);font-size:15px;margin:14px 2px 8px}
 .pill small{max-width:140px;overflow:hidden;text-overflow:ellipsis}
+#tbar{display:flex;gap:6px;overflow-x:auto;padding:6px 12px 8px;background:var(--navy);z-index:5;scrollbar-width:none}#tbar::-webkit-scrollbar{display:none}
+#tbar button{flex:none;background:var(--navy2);color:var(--mut);border:1px solid var(--navy3);border-radius:99px;padding:7px 13px;font-size:12.5px;font-family:inherit;white-space:nowrap}
+#tbar button.on{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}#tbar button.has::after{content:" ●";color:#f0a92a}#tbar button.on.has::after{color:var(--navy)}
+.wk{margin-top:9px;font-size:13.5px}.pr{height:7px;background:var(--navy3);border-radius:9px;margin-top:9px;overflow:hidden}.pr i{display:block;height:100%;background:var(--gold);border-radius:9px}.pn{font-size:11.5px;color:var(--mut);margin-top:6px}.cap{text-align:center;color:var(--mut);font-size:12px;margin:14px 0}.chip{margin-inline-start:auto;border:1px solid;border-radius:99px;padding:2px 10px;font-size:11.5px;font-weight:700}.card.hire{border-color:#f0a92a}
+textarea{width:100%;box-sizing:border-box;background:var(--navy2);color:var(--txt);border:1px solid var(--navy3);border-radius:14px;padding:10px;font-family:inherit;font-size:14px}.ans{margin-top:8px;background:var(--navy3);border-radius:10px;padding:8px 10px;font-size:13px}.dec{margin:8px 0 0;padding-inline-start:18px;font-size:13px;color:var(--txt)}
+button.go{display:inline-block;color:var(--navy);background:var(--gold);border-radius:99px;padding:9px 22px;font-size:14px;font-weight:700;font-family:inherit}
 </style>
 </head>
 <body>
@@ -59,6 +65,7 @@ h3{margin:14px 2px 8px;font-size:14px;color:var(--gold2)}
     <div><h1>الإيجنتس</h1><div class="sub" id="status"></div></div>
     <button id="mode">ليل</button>
   </header>
+  <div id="tbar"><button data-v="work">الشغل الحالي</button><button data-v="idle">الفاضيين</button><button data-v="out">المخرجات</button><button data-v="pend" id="tb-pend">مستني موافقتك</button><button data-v="pos">وظائف مفتوحة</button><button data-v="meet">الاجتماعات</button><button data-v="idea">أفكار إنجي</button><button data-v="goal">أهداف الأسبوع</button><button data-v="ask">اسأل المديرة</button></div>
   <main>
     <section class="view on" id="v-office">
       <div id="stage"></div><div id="labels"></div><div id="hint">اسحب للدوران · اقرص للتكبير</div>
@@ -66,6 +73,7 @@ h3{margin:14px 2px 8px;font-size:14px;color:var(--gold2)}
     <section class="view" id="v-team"></section>
     <section class="view" id="v-board"></section>
     <section class="view" id="v-log"></section>
+    <section class="view" id="v-work"></section><section class="view" id="v-idle"></section><section class="view" id="v-out"></section><section class="view" id="v-pend"></section><section class="view" id="v-pos"></section><section class="view" id="v-meet"></section><section class="view" id="v-idea"></section><section class="view" id="v-goal"></section><section class="view" id="v-ask"></section>
   </main>
   <nav><button data-v="office" class="on">المكتب</button><button data-v="team">الفريق</button><button data-v="board">الشغل</button><button data-v="log">السجل</button></nav>
   <div id="load"><b>الإيجنتس</b><div class="bar"><i></i></div><span>بنجهّز المكتب...</span></div>
