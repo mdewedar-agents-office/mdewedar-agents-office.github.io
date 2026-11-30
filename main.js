@@ -26,8 +26,11 @@ async function loadData(){
   try{ const r = await fetch('office.json?'+Date.now()); DATA = await r.json(); }
   catch(e){ DATA = DATA || {meta:{status:'مفيش بيانات',sample:true},events:[],board:[]}; }
 }
+function ageBadge(){ const u=DATA.meta&&DATA.meta.updated; if(!u) return ''; const mins=Math.round((Date.now()-new Date(u))/60000); let s; if(mins<2) s='الآن'; else if(mins<60) s='من '+mins+' د'; else if(mins<1440) s='من '+Math.round(mins/60)+' س'; else s='من '+Math.round(mins/1440)+' يوم'; return '<span class="badge '+(mins>180?'old':'live')+'">بيانات حقيقية · آخر تحديث '+s+'</span>'; }
+function dayLabel(ts){ const d=new Date(ts); const today=new Date(); const y=new Date(Date.now()-864e5); const same=(a,b)=>a.toDateString()===b.toDateString(); const hm=d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Africa/Cairo'}); const day=same(d,today)?'النهاردة':same(d,y)?'امبارح':d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',timeZone:'Africa/Cairo'}); return [day,hm]; }
+function renderLog(){ const el=document.getElementById('v-log'); if(!el) return; const evs=(DATA.events||[]).filter(e=>e.ts).sort((a,b)=>String(b.ts).localeCompare(String(a.ts))).slice(0,150); if(!evs.length){ el.innerHTML='<p style="color:#9fb0cf;text-align:center;margin-top:40px">لسه مفيش سجل</p>'; return; } let html='', cur=''; for(const e of evs){ const [day,hm]=dayLabel(e.ts); if(day!==cur){ cur=day; html+=`<h3>${day}</h3>`; } const a=AGENTS.find(x=>x.id===e.agent); const s=STATE[e.state]||STATE.working; html+=`<div class="logrow"><span class="dot" style="background:${a?a.color:'#888'}"></span><div><b>${a?a.name:e.agent}</b> <span class="lg-st" style="color:${s.c}">${(a&&a.g==='f')?s.f:s.m}</span><div class="lg-tx">${e.text||''}${e.with?' · مع '+e.with.map(w=>(AGENTS.find(x=>x.id===w)||{name:w}).name).join('، '):''}</div></div><span class="tm">${hm}${e.approx?' ~':''}</span></div>`; } el.innerHTML=html; }
 function latest(id){
-  const evs = (DATA.events||[]).filter(e=>e.agent===id).sort((a,b)=>String(a.t).localeCompare(String(b.t)));
+  const evs = (DATA.events||[]).filter(e=>e.agent===id).sort((a,b)=>String(a.ts||a.t).localeCompare(String(b.ts||b.t)));
   return evs[evs.length-1] || {state:'notstarted',place:'desk',text:'لسه ما بدأ',t:''};
 }
 
@@ -206,7 +209,7 @@ function makeChar(color, hairColor, opts={}){
 function setPose(g,p){ const u=g.userData; u.pose=p; u.legsS.visible=p!=='sit'; u.legsT.visible=p==='sit'; u.body.position.y = p==='sit'?.09:.33; }
 const CH={}; // by agent id
 const labels=document.getElementById('labels');
-function makeLabel(id){ const d=document.createElement('div'); d.className='pill'; d.innerHTML='<i></i><span class="n"></span><small></small>'; labels.appendChild(d); return d; }
+function makeLabel(id){ const d=document.createElement('a'); d.className='pill'; d.target='_blank'; d.rel='noopener'; if(id!=='boss') d.href='https://agents-hq.pages.dev/?agent='+id; d.innerHTML='<i></i><span class="n"></span><small></small>'; labels.appendChild(d); return d; }
 for(const a of AGENTS){ const g=makeChar(a.color,a.hair,{long:a.g==='f'}); office.add(g); CH[a.id]={g,a,pos:new THREE.Vector3(a.seat[0],0,a.seat[1]),path:[],target:null,pose:'sit',face:Math.PI,label:makeLabel(a.id),state:null,seatIdx:0}; g.position.copy(CH[a.id].pos); g.rotation.y=Math.PI; setPose(g,'sit'); }
 // Mohamed (boss), always at his desk
 const boss=makeChar('#1c2740','#1a1514',{suit:true,skin:'#e7b88a'}); boss.position.set(-1.0,0,3.33); boss.rotation.y=Math.PI; setPose(boss,'sit'); office.add(boss);
@@ -236,8 +239,8 @@ function applyState(initial){
     }
     const L=c.label; L.querySelector('i').style.background=STATE[ev.state].c; L.querySelector('.n').textContent=a.name; L.querySelector('small').textContent=ev.text||'';
   }
-  document.getElementById('status').innerHTML=(DATA.meta.status||'')+(DATA.meta.sample?'<span class="badge">بيانات تجريبية</span>':'');
-  drawBoard(); renderTeam(); renderBoard();
+  document.getElementById('status').innerHTML=(DATA.meta.status||'')+(DATA.meta.sample?'<span class="badge">بيانات تجريبية</span>':ageBadge());
+  drawBoard(); renderTeam(); renderBoard(); renderLog();
 }
 const clock=new THREE.Clock(); const SPEED=1.7; let time=0;
 function updateChars(dt){ time+=dt;
@@ -274,6 +277,11 @@ function updateLabels(){ const r=stage.getBoundingClientRect(); const items=[]; 
   items.forEach(([el,p])=>{ p.project(camera); let x=(p.x*.5+.5)*r.width, y=(-p.y*.5+.5)*r.height; const w=el.offsetWidth, h=el.offsetHeight; let rx=x-w/2, ry=y-h-4;
     for(const q of placed){ if(Math.abs(rx-q.x)<(w+q.w)/2+2 && Math.abs(ry-q.y)<h+2) ry=q.y-h-3; }
     rx=Math.max(4,Math.min(r.width-w-4,rx)); placed.push({x:rx,y:ry,w}); el.style.transform=`translate(${rx}px,${ry}px)`; el.style.zIndex=Math.round(1000-p.z*500); }); }
+(function(){ const ray=new THREE.Raycaster(); const p=new THREE.Vector2(); let d0=null;
+  const el=renderer.domElement; el.addEventListener('pointerdown',e=>{ d0=[e.clientX,e.clientY,Date.now()]; });
+  el.addEventListener('pointerup',e=>{ if(!d0||Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>8||Date.now()-d0[2]>600) return; const r=el.getBoundingClientRect(); p.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(p,camera);
+    let best=null,bd=1e9; for(const id in CH){ const hits=ray.intersectObject(CH[id].g,true); if(hits.length&&hits[0].distance<bd){bd=hits[0].distance;best=id;} }
+    if(best) window.open('https://agents-hq.pages.dev/?agent='+best,'_blank','noopener'); }); })();
 function loop(){ const dt=Math.min(clock.getDelta(),.05); controls.update(); updateChars(dt); renderer.render(scene,camera); updateLabels(); requestAnimationFrame(loop); }
 
 (async()=>{ await loadData(); onResize(); applyState(true);
