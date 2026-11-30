@@ -29,6 +29,48 @@ async function loadData(){
 function ageBadge(){ const u=DATA.meta&&DATA.meta.updated; if(!u) return ''; const mins=Math.round((Date.now()-new Date(u))/60000); let s; if(mins<2) s='الآن'; else if(mins<60) s='من '+mins+' د'; else if(mins<1440) s='من '+Math.round(mins/60)+' س'; else s='من '+Math.round(mins/1440)+' يوم'; return '<span class="badge '+(mins>180?'old':'live')+'">بيانات حقيقية · آخر تحديث '+s+'</span>'; }
 function dayLabel(ts){ const d=new Date(ts); const today=new Date(); const y=new Date(Date.now()-864e5); const same=(a,b)=>a.toDateString()===b.toDateString(); const hm=d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Africa/Cairo'}); const day=same(d,today)?'النهاردة':same(d,y)?'امبارح':d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',timeZone:'Africa/Cairo'}); return [day,hm]; }
 function renderLog(){ const el=document.getElementById('v-log'); if(!el) return; const evs=(DATA.events||[]).filter(e=>e.ts).sort((a,b)=>String(b.ts).localeCompare(String(a.ts))).slice(0,150); if(!evs.length){ el.innerHTML='<p style="color:#9fb0cf;text-align:center;margin-top:40px">لسه مفيش سجل</p>'; return; } let html='', cur=''; for(const e of evs){ const [day,hm]=dayLabel(e.ts); if(day!==cur){ cur=day; html+=`<h3>${day}</h3>`; } const a=AGENTS.find(x=>x.id===e.agent); const s=STATE[e.state]||STATE.working; html+=`<div class="logrow"><span class="dot" style="background:${a?a.color:'#888'}"></span><div><b>${a?a.name:e.agent}</b> <span class="lg-st" style="color:${s.c}">${(a&&a.g==='f')?s.f:s.m}</span><div class="lg-tx">${e.text||''}${e.with?' · مع '+e.with.map(w=>(AGENTS.find(x=>x.id===w)||{name:w}).name).join('، '):''}</div></div><span class="tm">${hm}${e.approx?' ~':''}</span></div>`; } el.innerHTML=html; }
+const nm=id=>(AGENTS.find(x=>x.id===id)||{name:id}).name;
+const emptyMsg=t=>`<p style="color:#9fb0cf;text-align:center;margin:36px 10px">${t}</p>`;
+function renderTop(){
+  // current work
+  const w=(DATA.work||[]).filter(x=>(x.progress==null||x.progress<100)); let s='';
+  for(const a of AGENTS){ const it=w.filter(x=>x.agent===a.id); if(!it.length) continue; for(const x of it){ const p=x.progress; s+=`<div class="card"><div class="row"><div class="av" style="background:${a.color}"></div><div><div class="nm">${a.name}</div><div class="rl">${a.role}</div></div></div><div class="wk">${x.task||''}</div><div class="pr"><i style="width:${p==null?0:p}%"></i></div><div class="pn">${p==null?'النسبة غير محددة':p+'%'}</div></div>`; } }
+  document.getElementById('v-work').innerHTML=s||emptyMsg('مفيش شغل شغّال دلوقتي');
+  // idle
+  const busy=new Set(w.map(x=>x.agent)); const idle=AGENTS.filter(a=>!busy.has(a.id)&&!['working','meeting'].includes(latest(a.id).state));
+  document.getElementById('v-idle').innerHTML=(idle.length?idle.map(a=>`<div class="card"><div class="row"><div class="av" style="background:${a.color}"></div><div><div class="nm">${a.name}</div><div class="rl">${a.role}</div></div></div><div class="stt"><span class="dot" style="background:#98a2b3"></span><b>فاضي${a.g==='f'?'ة':''}</b> · ${latest(a.id).text||''}</div></div>`).join(''):emptyMsg('كل الفريق مشغول دلوقتي'))+`<p class="cap">الفريق: ${AGENTS.length-idle.length} من ${AGENTS.length} مشغولين</p>`;
+  // outputs
+  const o=(DATA.outputs||[]).slice().sort((a,b)=>String(b.ts).localeCompare(String(a.ts))); let so=''; let cur='';
+  for(const x of o){ const [day,hm]=x.ts?dayLabel(x.ts):['',''] ; if(day!==cur){cur=day; so+=`<h3>${day}</h3>`;} so+=`<div class="logrow"><span class="dot" style="background:${(AGENTS.find(a=>a.id===x.agent)||{}).color||'#888'}"></span><div><b>${nm(x.agent)}</b><div class="lg-tx">${x.title||''}${x.link?` · <a href="${x.link}" target="_blank" rel="noopener" style="color:#f0cf7a">فتح</a>`:''}</div></div><span class="tm">${hm}</span></div>`; }
+  document.getElementById('v-out').innerHTML=so||emptyMsg('لسه مفيش مخرجات مسجّلة');
+  // pending
+  const pend=(DATA.pending||[]).filter(x=>x.status!=='done'); const hires=(DATA.positions||[]).filter(x=>x.status==='proposed');
+  let sp=''; for(const x of pend) sp+=`<div class="card"><div class="nm">${x.title||''}</div><div class="rl">${x.detail||''}</div><div class="pn">من ${nm(x.from)} · في انتظار قرارك</div></div>`;
+  for(const x of hires) sp+=`<div class="card hire"><div class="nm">طلب توظيف: ${x.name||''} (${x.role||''})</div><div class="rl">${x.reason||''}</div><div class="pn">اقتراح من ${nm(x.proposed_by)} · في انتظار قرارك</div></div>`;
+  document.getElementById('v-pend').innerHTML=(sp||emptyMsg('مفيش حاجة مستنية موافقتك'))+'<p class="cap">القرار بيتاخد على واتساب، وبعدها الحالة هنا بتتحدّث.</p>';
+  // positions
+  const pos=(DATA.positions||[]); const stl={proposed:['مقترح','#f0a92a'],approved:['اتوافق عليه','#2fbf71'],rejected:['اترفض','#e5534b']};
+  document.getElementById('v-pos').innerHTML=(pos.map(x=>{const t=stl[x.status]||stl.proposed; return `<div class="card"><div class="row"><div><div class="nm">${x.name||''}</div><div class="rl">${x.role||''}</div></div><span class="chip" style="border-color:${t[1]};color:${t[1]}">${t[0]}</span></div><div class="wk">${x.reason||''}</div><div class="pn">اقتراح من ${nm(x.proposed_by)}</div></div>`}).join('')||emptyMsg('مفيش وظايف مفتوحة. لما الشغل يزيد عن طاقة الفريق، المديرة بتقترح أيجنت جديد هنا.'));
+  // meetings
+  const mt=(DATA.meetings||[]).slice().sort((a,b)=>String(b.ts).localeCompare(String(a.ts))); let sm='',cm='';
+  for(const x of mt){ const [day,hm]=dayLabel(x.ts); if(day!==cm){cm=day; sm+=`<h3>${day}</h3>`;} sm+=`<div class="card"><div class="nm">${x.title||''}</div><div class="rl">${hm} · ${(x.with||[]).map(nm).join('، ')}</div>${(x.decisions||[]).length?'<ul class="dec">'+x.decisions.map(d=>`<li>${d}</li>`).join('')+'</ul>':'<div class="pn">مفيش قرارات مسجّلة</div>'}</div>`; }
+  document.getElementById('v-meet').innerHTML=sm||emptyMsg('لسه مفيش اجتماعات مسجّلة');
+  // ideas
+  const ist={proposed:['مقترحة','#f0a92a'],approved:['موافق عليها','#2fbf71'],in_work:['بتتنفذ','#3a7be0'],rejected:['اترفضت','#e5534b']};
+  const id=(DATA.ideas||[]).slice().sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
+  document.getElementById('v-idea').innerHTML=id.map(x=>{const t=ist[x.status]||ist.proposed; return `<div class="card"><div class="row"><div class="nm" style="flex:1">${x.title||''}</div><span class="chip" style="border-color:${t[1]};color:${t[1]}">${t[0]}</span></div>${x.note?`<div class="rl" style="margin-top:6px">${x.note}</div>`:''}</div>`}).join('')||emptyMsg('لسه مفيش أفكار من إنجي');
+  // goals
+  const gl=(DATA.goals||[]); document.getElementById('v-goal').innerHTML=(gl.map(x=>{const a=AGENTS.find(z=>z.id===x.agent)||{name:x.agent,color:'#888',role:''}; const p=x.progress; return `<div class="card"><div class="row"><div class="av" style="background:${a.color}"></div><div><div class="nm">${a.name}</div><div class="rl">${a.role}</div></div></div><div class="wk">${x.goal||''}</div><div class="pr"><i style="width:${p==null?0:p}%"></i></div><div class="pn">${p==null?'التقدّم غير محدد':p+'%'}${x.week?' · '+x.week:''}</div></div>`}).join('')||emptyMsg('لسه مفيش أهداف أسبوعية مسجّلة'));
+  renderAsk();
+  document.getElementById('tb-pend').dataset.n=pend.length+hires.length; document.getElementById('tb-pend').classList.toggle('has',pend.length+hires.length>0);
+}
+const ASK_URL='https://ntfy.sh/egal-office-q-1a71c131fd0aa1e6';
+function myQs(){ try{return JSON.parse(localStorage.getItem('officeQs')||'[]')}catch(e){return []} }
+function renderAsk(){ const el=document.getElementById('v-ask'); if(!el) return; const qa=DATA.qa||[]; const mine=myQs();
+  let list=''; for(const q of mine.slice().reverse()){ const a=qa.find(z=>z.id===q.id); list+=`<div class="card"><div class="rl">سؤالك</div><div class="wk">${q.text.replace(/</g,'&lt;')}</div>${a&&a.answer?`<div class="ans"><b>ياسمين:</b> ${a.answer}</div>`:'<div class="pn">اتبعت. مستني ردّ ياسمين</div>'}</div>`; }
+  if(!el.querySelector('form')) el.innerHTML='<form id="askf"><div class="rl" style="margin:4px 2px 8px">اكتب سؤالك لياسمين (المديرة). الرد بيظهر هنا تحت لما ترد، وممكن ياخد وقت.</div><textarea id="askt" rows="3" placeholder="اكتب سؤالك هنا"></textarea><button type="submit" class="go" style="border:0;margin-top:8px">ابعت</button><div id="askm" class="pn"></div></form><div id="askl"></div>';
+  el.querySelector('#askl').innerHTML=list;
+  const f=el.querySelector('#askf'); if(!f.onsubmit) f.onsubmit=async e=>{ e.preventDefault(); const t=el.querySelector('#askt').value.trim(); if(!t) return; const id='q'+Date.now().toString(36); const msg=el.querySelector('#askm'); msg.textContent='بيتبعت...'; try{ const r=await fetch(ASK_URL,{method:'POST',headers:{Title:'office-question'},body:JSON.stringify({id,agent:'yasmin',text:t,ts:new Date().toISOString()})}); if(!r.ok) throw 0; const a=myQs(); a.push({id,text:t}); localStorage.setItem('officeQs',JSON.stringify(a)); el.querySelector('#askt').value=''; msg.textContent='اتبعت'; renderAsk(); }catch(err){ msg.textContent='ما اتبعتش. جرّب تاني'; } }; }
 function latest(id){
   const evs = (DATA.events||[]).filter(e=>e.agent===id).sort((a,b)=>String(a.ts||a.t).localeCompare(String(b.ts||b.t)));
   return evs[evs.length-1] || {state:'notstarted',place:'desk',text:'لسه ما بدأ',t:''};
@@ -240,7 +282,7 @@ function applyState(initial){
     const L=c.label; L.querySelector('i').style.background=STATE[ev.state].c; L.querySelector('.n').textContent=a.name; L.querySelector('small').textContent=ev.text||'';
   }
   document.getElementById('status').innerHTML=(DATA.meta.status||'')+(DATA.meta.sample?'<span class="badge">بيانات تجريبية</span>':ageBadge());
-  drawBoard(); renderTeam(); renderBoard(); renderLog();
+  drawBoard(); renderTeam(); renderBoard(); renderLog(); renderTop();
 }
 const clock=new THREE.Clock(); const SPEED=1.7; let time=0;
 function updateChars(dt){ time+=dt;
@@ -262,7 +304,8 @@ function arrive(c){ const d=c.dest; setPose(c.g,d.pose); c.pose=d.pose; if(d.pos
 /* ================= UI ================= */
 function renderTeam(){ const el=document.getElementById('v-team'); el.innerHTML=''; for(const a of AGENTS){ const ev=latest(a.id); const s=STATE[ev.state]; el.insertAdjacentHTML('beforeend',`<div class="card"><div class="row"><div class="av" style="background:${a.color}"></div><div><div class="nm">${a.name}</div><div class="rl">${a.role}</div></div></div><div class="stt"><span class="dot" style="background:${s.c}"></span><b>${a.g==='f'?s.f:s.m}</b> · ${ev.text||''}<span class="tm">${ev.t||''}${ev.approx?' تقريبًا':''}</span></div><a class="go" target="_blank" rel="noopener" href="https://agents-hq.pages.dev/?agent=${a.id}">توجيهات</a></div>`); } }
 function renderBoard(){ const el=document.getElementById('v-board'); el.innerHTML=''; for(const [k,lab] of [...STAGES].reverse()){ const items=(DATA.board||[]).filter(b=>b.stage===k); el.insertAdjacentHTML('beforeend',`<h3>${lab} (${items.length})</h3>`); items.forEach(b=>el.insertAdjacentHTML('beforeend',`<div class="card"><div class="t"><span>${b.title}</span><span class="sb s-${k}">${lab}</span></div></div>`)); } }
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('nav button,.view').forEach(x=>x.classList.remove('on')); b.classList.add('on'); document.getElementById('v-'+b.dataset.v).classList.add('on'); onResize(); });
+document.querySelectorAll('#tbar button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('nav button,.view,#tbar button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); b.scrollIntoView({inline:'center',block:'nearest'}); document.getElementById('v-'+b.dataset.v).classList.add('on'); });
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#tbar button').forEach(x=>x.classList.remove('on')); document.querySelectorAll('nav button,.view').forEach(x=>x.classList.remove('on')); b.classList.add('on'); document.getElementById('v-'+b.dataset.v).classList.add('on'); onResize(); });
 let night=false;
 function setNight(n){ night=n; stage.classList.toggle('night',n); document.getElementById('mode').textContent=n?'☀️ نهار':'ليل';
   hemi.intensity=n?.35:1.0; hemi.color.set(n?0x5a6fb5:0xdff1ff); hemi.groundColor.set(n?0x1c2a3a:0xa9c98a); sun.intensity=n?.55:2.6; sun.color.set(n?0x8fa8ff:0xfff1d6); sun.position.set(n?-6:7,12,n?4:6); renderer.toneMappingExposure=n?1.15:1.05;
@@ -286,7 +329,7 @@ function loop(){ const dt=Math.min(clock.getDelta(),.05); controls.update(); upd
 
 (async()=>{ await loadData(); onResize(); applyState(true);
   const q=new URLSearchParams(location.search); if(q.get('night')==='1') setNight(true); if(q.get('dist')){ const k=+q.get('dist'); camera.position.sub(controls.target).multiplyScalar(k).add(controls.target); } if(q.get('look')){ const [x,z]=q.get('look').split(',').map(Number); controls.target.set(x,0.6,z); camera.position.x+=x; camera.position.z+=z; }
-  if(q.get('tab')){ document.querySelector(`nav button[data-v="${q.get('tab')}"]`).click(); }
+  if(q.get('tab')){ const tb=document.querySelector(`nav button[data-v="${q.get('tab')}"], #tbar button[data-v="${q.get('tab')}"]`); if(tb) tb.click(); }
   // Instant mode (screenshots): jump to destinations
   if(q.get('instant')==='1'){ for(const id in CH){ const c=CH[id]; if(c.path.length){ const l=c.path[c.path.length-1]; c.pos.copy(l); c.path=[]; arrive(c); c.g.rotation.y=c.dest.face; } } }
   loop(); setInterval(async()=>{ await loadData(); applyState(false); },60000);
