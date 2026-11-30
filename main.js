@@ -21,7 +21,7 @@ const STATE = {
 };
 const STAGES = [['written','مكتوب'],['filmed','متصوّر'],['published','منشور']];
 let DATA = null;
-const ALIAS={engy:'angie',mustafa:'darah'}; const LINKSLUG={angie:'engy',darah:'darah'}; const slug=id=>LINKSLUG[id]||id;
+const DEPT={sara:'Trends',angie:'Ideas',yasmin:'Manager',darah:'Data',farida:'Video'}; const ALIAS={engy:'angie',mustafa:'darah'}; const LINKSLUG={angie:'engy',darah:'darah'}; const slug=id=>LINKSLUG[id]||id;
 function norm(o){ if(Array.isArray(o)) return o.map(norm); if(o&&typeof o==='object'){ const r={}; for(const k in o){ const v=o[k]; r[k]=(['agent','from','proposed_by','by'].includes(k)&&typeof v==='string')?(ALIAS[v]||v):(k==='with'&&Array.isArray(v)?v.map(x=>ALIAS[x]||x):norm(v)); } return r; } return o; }
 
 async function loadData(){
@@ -270,7 +270,7 @@ function makeChar(color, hairColor, opts={}){
 function setPose(g,p){ const u=g.userData; u.pose=p; u.legsS.visible=p!=='sit'; u.legsT.visible=p==='sit'; u.body.position.y = p==='sit'?.09:.33; }
 const CH={}; // by agent id
 const labels=document.getElementById('labels');
-function makeLabel(id){ const d=document.createElement('a'); d.className='pill'; d.target='_blank'; d.rel='noopener'; if(id!=='boss') d.href='https://agents-hq.pages.dev/?agent='+slug(id); d.innerHTML='<i></i><span class="n"></span><small></small>'; labels.appendChild(d); if(id==='darah') d.title='Darah · مصطفى'; return d; }
+function makeLabel(id){ const d=document.createElement('a'); d.className='pill'; d.target='_blank'; d.rel='noopener'; if(id!=='boss') d.href='https://agents-hq.pages.dev/?agent='+slug(id); d.innerHTML='<i></i><span class="n"></span><em class="dp"></em><small></small>'; labels.appendChild(d); if(id==='darah') d.title='Darah · مصطفى'; return d; }
 for(const a of AGENTS){ const g=makeChar(a.color,a.hair,{long:a.g==='f'}); office.add(g); CH[a.id]={g,a,pos:new THREE.Vector3(a.seat[0],0,a.seat[1]),path:[],target:null,pose:'sit',face:Math.PI,label:makeLabel(a.id),state:null,seatIdx:0}; g.position.copy(CH[a.id].pos); g.rotation.y=Math.PI; setPose(g,'sit'); }
 // Mohamed (boss), always at his desk
 const boss=makeChar('#1c2740','#1a1514',{suit:true,skin:'#e7b88a'}); boss.position.set(-1.0,0,3.33); boss.rotation.y=Math.PI; setPose(boss,'sit'); office.add(boss);
@@ -298,7 +298,7 @@ function applyState(initial){
       c.path=path.map(p=>new THREE.Vector3(p[0],0,p[1]));
       if(c.path.length && !(c.pose==='stand'&&false)) { if(c.pose==='sit'){ setPose(c.g,'stand'); c.pose='stand'; } }
     }
-    const L=c.label; L.querySelector('i').style.background=STATE[ev.state].c; L.querySelector('.n').textContent=a.name; L.querySelector('small').textContent=ev.text||'';
+    const L=c.label; L.querySelector('i').style.background=STATE[ev.state].c; L.querySelector('.n').textContent=a.name; L.querySelector('.dp').textContent=DEPT[a.id]||''; L.querySelector('small').textContent=ev.text||'';
   }
   document.getElementById('status').innerHTML=(DATA.meta.status||'')+(DATA.meta.sample?'<span class="badge">بيانات تجريبية</span>':ageBadge());
   drawBoard(); renderTeam(); renderBoard(); renderLog(); renderTop();
