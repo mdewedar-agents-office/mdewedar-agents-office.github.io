@@ -2,7 +2,7 @@
 """Merge new events into office.json (rolling 7 days, max 300 events).
 Usage: python3 merge_events.py office.json new_events.json > out.json
 new_events.json: list of {agent, place, state, text, ts, [with], [approx]}
-  agent: sara|engy|yasmin|mustafa|farida
+  agent: sara|angie|yasmin|darah|farida (old ids engy and mustafa still accepted)
   place: desk|table|mohamed   state: working|meeting|waiting|done|notstarted
   ts: ISO time with offset, e.g. 2026-11-30T23:10:00+02:00
 Optional second output keys can be set by editing meta/board in the input file.
