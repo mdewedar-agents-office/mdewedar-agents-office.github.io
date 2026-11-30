@@ -1,15 +1,100 @@
 {
- "meta": {"status": "الفريق شغّال على فيديوهات الأسبوع", "sample": false, "updated": "2026-11-30T23:20:00+02:00"},
+ "meta": {
+  "status": "الفريق شغّال على فيديوهات الأسبوع",
+  "sample": false,
+  "updated": "2026-11-30T23:20:00+02:00"
+ },
  "events": [
-  {"agent":"sara","place":"desk","state":"working","text":"راجعت خطة الثلاثاء والأربعاء (من غير ذهب ودولار)","ts":"2026-11-30T21:17:00+02:00","approx":false},
-  {"agent":"yasmin","place":"desk","state":"working","text":"بتشغّل دورة الشركة","ts":"2026-11-30T21:14:00+02:00","approx":false},
-  {"agent":"farida","place":"desk","state":"working","text":"تعديل شرح الفيديو 2 (2 جنيه)","ts":"2026-11-30T22:05:00+02:00","approx":true},
-  {"agent":"mustafa","place":"desk","state":"done","text":"راجع أعلى 5 أسهم في نوفمبر","ts":"2026-11-30T22:09:00+02:00","approx":true},
-  {"agent":"farida","place":"desk","state":"working","text":"إعادة الفيديو 2 من أول يوم تداول","ts":"2026-11-30T22:14:00+02:00","approx":true}
+  {
+   "agent": "sara",
+   "place": "desk",
+   "state": "working",
+   "text": "راجعت خطة الثلاثاء والأربعاء (من غير ذهب ودولار)",
+   "ts": "2026-11-30T21:17:00+02:00",
+   "approx": false
+  },
+  {
+   "agent": "yasmin",
+   "place": "desk",
+   "state": "working",
+   "text": "بتشغّل دورة الشركة",
+   "ts": "2026-11-30T21:14:00+02:00",
+   "approx": false
+  },
+  {
+   "agent": "farida",
+   "place": "desk",
+   "state": "working",
+   "text": "تعديل شرح الفيديو 2 (2 جنيه)",
+   "ts": "2026-11-30T22:05:00+02:00",
+   "approx": true
+  },
+  {
+   "agent": "mustafa",
+   "place": "desk",
+   "state": "done",
+   "text": "راجع أعلى 5 أسهم في نوفمبر",
+   "ts": "2026-11-30T22:09:00+02:00",
+   "approx": true
+  },
+  {
+   "agent": "farida",
+   "place": "desk",
+   "state": "working",
+   "text": "إعادة الفيديو 2 من أول يوم تداول",
+   "ts": "2026-11-30T22:14:00+02:00",
+   "approx": true
+  }
  ],
  "board": [
-  {"title":"فيديو أعلى 5 أسهم 2026 ونوفمبر","stage":"written"},
-  {"title":"فيديو EGX70","stage":"written"},
-  {"title":"فيديو تمرين EGAL","stage":"written"}
- ]
+  {
+   "title": "فيديو أعلى 5 أسهم 2026 ونوفمبر",
+   "stage": "written"
+  },
+  {
+   "title": "فيديو EGX70",
+   "stage": "written"
+  },
+  {
+   "title": "فيديو تمرين EGAL",
+   "stage": "written"
+  }
+ ],
+ "work": [
+  {
+   "agent": "farida",
+   "task": "إعادة الفيديو 2 من أول يوم تداول",
+   "progress": null,
+   "ts": "2026-11-30T22:14:00+02:00"
+  },
+  {
+   "agent": "yasmin",
+   "task": "تشغيل دورة الشركة",
+   "progress": null,
+   "ts": "2026-11-30T21:14:00+02:00"
+  }
+ ],
+ "outputs": [
+  {
+   "agent": "mustafa",
+   "title": "مراجعة أعلى 5 أسهم في نوفمبر",
+   "ts": "2026-11-30T22:09:00+02:00"
+  },
+  {
+   "agent": "farida",
+   "title": "تعديل شرح الفيديو 2 (2 جنيه)",
+   "ts": "2026-11-30T22:05:00+02:00"
+  },
+  {
+   "agent": "sara",
+   "title": "خطة الثلاثاء والأربعاء المعدّلة (من غير ذهب ودولار)",
+   "ts": "2026-11-30T21:17:00+02:00"
+  }
+ ],
+ "pending": [],
+ "positions": [],
+ "meetings": [],
+ "ideas": [],
+ "goals": [],
+ "qa": []
 }
