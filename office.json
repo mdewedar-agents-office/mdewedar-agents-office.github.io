@@ -1,0 +1,18 @@
+{
+  "meta": { "status": "يوم عمل تجريبي: الفريق شغّال على فيديو الأسبوع", "sample": true, "updated": "2026-11-30T22:50:00+02:00" },
+  "events": [
+    { "agent": "sara",    "place": "desk",  "state": "working",    "text": "بتجمّع ترندات البورصة", "t": "21:40", "approx": false },
+    { "agent": "engy",    "place": "table", "state": "meeting",    "with": ["yasmin","farida"], "text": "اجتماع أفكار فيديو", "t": "21:55", "approx": false },
+    { "agent": "yasmin",  "place": "table", "state": "meeting",    "with": ["engy","farida"], "text": "بتدير الاجتماع", "t": "21:55", "approx": false },
+    { "agent": "mustafa", "place": "desk",  "state": "working",    "text": "بيحسب أداء الأسهم", "t": "21:30", "approx": true },
+    { "agent": "farida",  "place": "table", "state": "meeting",    "with": ["engy","yasmin"], "text": "بتراجع سيناريو الفيديو", "t": "21:55", "approx": false },
+    { "agent": "sara",    "place": "mohamed", "state": "waiting",  "text": "مستنية ردّك", "t": "22:10", "approx": false }
+  ],
+  "board": [
+    { "title": "فيديو أعلى 5 أسهم نوفمبر", "stage": "filmed" },
+    { "title": "فيديو: يعني إيه سهم؟", "stage": "published" },
+    { "title": "فيديو: الفرق بين الشمعة والخط", "stage": "written" },
+    { "title": "ترندات الأسبوع", "stage": "written" },
+    { "title": "فيديو: إزاي تقرأ الحجم", "stage": "published" }
+  ]
+}
