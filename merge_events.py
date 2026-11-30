@@ -23,7 +23,7 @@ if 'outputs' in new:
     o = {(x['agent'], x['title'], x.get('ts')): x for x in cur.get('outputs', []) + new['outputs']}
     cur['outputs'] = sorted(o.values(), key=lambda x: x.get('ts', ''), reverse=True)[:100]
 #   decisions:list of {id, decision: approve|reject, comment, ts, status} merged by id (after the company handled it)
-#   pending items for videos: {id, type:'video', title, detail, from, preview(optional URL), ts, status:'waiting'}
+#   pending items for videos: {id, type:'video', title, detail, from, video (relative path e.g. videos/v1.mp4 committed to the repo, H.264/AAC mp4, faststart), poster (optional), preview(optional URL), ts, status:'waiting'}
 #   goals:    list of {agent, goal, progress 0-100 or null, week}     REPLACES
 #   ideas:    list of {id, title, status: proposed|approved|in_work|rejected, ts, note}  merged by id
 #   meetings: list of {ts, title, with:[ids], decisions:[text]}     APPENDED (dedupe by ts+title, keep 60)
