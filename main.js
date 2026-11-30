@@ -301,7 +301,7 @@ function applyState(initial){
     const L=c.label; L.querySelector('i').style.background=STATE[ev.state].c; L.querySelector('.n').textContent=a.name; L.querySelector('.dp').textContent=DEPT[a.id]||''; L.querySelector('small').textContent=ev.text||'';
   }
   document.getElementById('status').innerHTML=(DATA.meta.status||'')+(DATA.meta.sample?'<span class="badge">بيانات تجريبية</span>':ageBadge());
-  drawBoard(); renderTeam(); renderBoard(); renderLog(); renderTop();
+  drawBoard(); renderTeam(); renderBoard(); renderLog(); renderTop(); renderStocks();
 }
 const clock=new THREE.Clock(); const SPEED=1.7; let time=0;
 function updateChars(dt){ time+=dt;
@@ -321,6 +321,53 @@ function updateChars(dt){ time+=dt;
 function arrive(c){ const d=c.dest; setPose(c.g,d.pose); c.pose=d.pose; if(d.pose==='sit') c.g.userData.body.position.y=.09; }
 
 /* ================= UI ================= */
+/* ===== EGX report company: stocks tab ===== */
+const RAGENTS=[
+ {id:'karim', name:'Karim', dept:'Data',     role:'بيجمع أسعار الإقفال والأحجام', color:'#3a7be0'},
+ {id:'mona',  name:'Mona',  dept:'News',     role:'أخبار وإفصاحات وتوزيعات',      color:'#ef6fa8'},
+ {id:'tarek', name:'Tarek', dept:'Analysis', role:'التحليل الفني للأسهم',          color:'#27b3a6'},
+ {id:'dina',  name:'Dina',  dept:'Reports',  role:'كتابة التقرير اليومي',          color:'#8e5bd6'},
+ {id:'hossam',name:'Hossam',dept:'Manager',  role:'مراجعة واعتماد قبل التسليم',    color:'#e0a92d'}];
+function myStockActs(){ try{ return JSON.parse(localStorage.getItem('stockActs')||'[]'); }catch(e){ return []; } }
+async function sendStock(action,ticker){
+  const r=await fetch(ASK_URL,{method:'POST',headers:{Title:'office-stock'},body:JSON.stringify({type:'stock',action,ticker,ts:new Date().toISOString()})});
+  if(!r.ok) throw 0; }
+function renderStocks(){
+  const el=document.getElementById('v-stocks'); if(!el) return;
+  const st=DATA.stocks||{portfolio:[],history:[]};
+  const pend=myStockActs();
+  let h='<h3>محفظة الأسهم</h3>';
+  for(const p of st.portfolio){
+    const pd=pend.find(x=>x.ticker===p.ticker && x.action==='sold');
+    const sold=p.status==='sold';
+    const badge= sold?'<span class="sb s-written">مُباع</span>'
+      : pd?'<span class="rl">اتبعت طلب البيع · مستني التأكيد</span>'
+      : '<span class="sb s-published">محتفظ بيه</span>';
+    const btn= (!sold&&!pd)?`<button class="go" style="border:0;padding:6px 16px;font-size:12.5px" data-sold="${p.ticker}">بيعته</button>`:'';
+    h+=`<div class="card"><div class="row" style="display:flex;justify-content:space-between;align-items:center"><div><div class="nm" style="direction:ltr;text-align:left">${p.ticker}</div><div class="rl">${badge}</div></div>${btn}</div></div>`; }
+  h+=`<h3>اشتريت سهم جديد؟</h3><div class="card"><form id="buyf"><div class="rl" style="margin:2px 2px 8px">اكتب كود السهم بالإنجليزي (زي TALM) والفريق يضيفه للمتابعة اليومية.</div><input id="buyt" type="text" placeholder="TICKER" style="direction:ltr;text-transform:uppercase" maxlength="10"><button type="submit" class="go" style="border:0;margin-top:8px">أضف السهم</button><div id="buym" class="rl" style="margin-top:6px"></div></form></div>`;
+  h+='<h3>هيستري الصفقات</h3>';
+  const hist=st.history||[];
+  if(!hist.length) h+='<div class="card"><div class="rl">جاهز لاستقبال الهيستري أول ما يتبعت، وهيظهر هنا صفقة صفقة.</div></div>';
+  else for(const x of hist.slice().reverse())
+    h+=`<div class="card"><div class="row" style="display:flex;justify-content:space-between;align-items:center"><div><div class="nm" style="direction:ltr;text-align:left">${x.ticker||''}</div><div class="rl">${x.action||''}${x.qty?' · '+x.qty:''}${x.price?' @ '+x.price:''}</div></div><span class="rl">${x.date||''}</span></div></div>`;
+  h+='<h3>شركة تقارير البورصة</h3>';
+  for(const a of RAGENTS)
+    h+=`<div class="card"><div class="row"><div class="av" style="background:${a.color}"></div><div><div class="nm">${a.name} <span style="color:#b98a1e;font-size:10px;font-weight:800;letter-spacing:.05em">${a.dept.toUpperCase()}</span></div><div class="rl">${a.role}</div></div></div></div>`;
+  el.innerHTML=h;
+  el.querySelectorAll('[data-sold]').forEach(b=>b.onclick=async()=>{
+    const t=b.dataset.sold; if(!confirm('متأكد إنك بعت '+t+'؟')) return;
+    b.disabled=true;
+    try{ await sendStock('sold',t); const a=myStockActs(); a.push({ticker:t,action:'sold'}); localStorage.setItem('stockActs',JSON.stringify(a)); renderStocks(); }
+    catch(e){ b.disabled=false; alert('ما اتبعتش. جرّب تاني'); } });
+  const f=el.querySelector('#buyf');
+  if(f) f.onsubmit=async e=>{
+    e.preventDefault(); const inp=el.querySelector('#buyt'); const t=inp.value.trim().toUpperCase(); if(!t) return;
+    const m=el.querySelector('#buym'); m.textContent='بيتبعت...';
+    try{ await sendStock('bought',t); const a=myStockActs(); a.push({ticker:t,action:'bought'}); localStorage.setItem('stockActs',JSON.stringify(a)); inp.value=''; m.textContent='اتبعت. هيظهر في المتابعة بعد التأكيد.'; }
+    catch(err){ m.textContent='ما اتبعتش. جرّب تاني'; } };
+}
+
 function renderTeam(){ const el=document.getElementById('v-team'); el.innerHTML=''; for(const a of AGENTS){ const ev=latest(a.id); const s=STATE[ev.state]; el.insertAdjacentHTML('beforeend',`<div class="card"><div class="row"><div class="av" style="background:${a.color}"></div><div><div class="nm">${a.name}${a.id==='darah'?' · مصطفى':''}</div><div class="rl">${a.role}</div></div></div><div class="stt"><span class="dot" style="background:${s.c}"></span><b>${a.g==='f'?s.f:s.m}</b> · ${ev.text||''}<span class="tm">${ev.t||''}${ev.approx?' تقريبًا':''}</span></div><a class="go" target="_blank" rel="noopener" href="https://agents-hq.pages.dev/?agent=${slug(a.id)}">توجيهات</a></div>`); } }
 function renderBoard(){ const el=document.getElementById('v-board'); el.innerHTML=''; for(const [k,lab] of [...STAGES].reverse()){ const items=(DATA.board||[]).filter(b=>b.stage===k); el.insertAdjacentHTML('beforeend',`<h3>${lab} (${items.length})</h3>`); items.forEach(b=>el.insertAdjacentHTML('beforeend',`<div class="card"><div class="t"><span>${b.title}</span><span class="sb s-${k}">${lab}</span></div></div>`)); } }
 document.querySelectorAll('#tbar button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('nav button,.view,#tbar button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); b.scrollIntoView({inline:'center',block:'nearest'}); document.getElementById('v-'+b.dataset.v).classList.add('on'); });

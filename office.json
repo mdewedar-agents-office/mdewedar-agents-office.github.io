@@ -116,5 +116,31 @@
  "meetings": [],
  "ideas": [],
  "goals": [],
- "qa": []
+ "qa": [],
+ "stocks": {
+  "portfolio": [
+   {
+    "ticker": "TALM",
+    "status": "held"
+   },
+   {
+    "ticker": "ORAS",
+    "status": "held"
+   },
+   {
+    "ticker": "MASR",
+    "status": "held"
+   },
+   {
+    "ticker": "FWRY",
+    "status": "held"
+   },
+   {
+    "ticker": "ABUK",
+    "status": "held"
+   }
+  ],
+  "history": [],
+  "note": "sold/bought requests arrive via the page relay; this file is updated only after Mohamed confirms. history to be loaded when he sends it (Dec 1)."
+ }
 }
