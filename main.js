@@ -21,7 +21,7 @@ const STATE = {
 };
 const STAGES = [['written','مكتوب'],['filmed','متصوّر'],['published','منشور']];
 let DATA = null;
-const ALIAS={engy:'angie',mustafa:'darah'}; const LINKSLUG={angie:'engy',darah:'mustafa'}; const slug=id=>LINKSLUG[id]||id;
+const ALIAS={engy:'angie',mustafa:'darah'}; const LINKSLUG={angie:'engy',darah:'darah'}; const slug=id=>LINKSLUG[id]||id;
 function norm(o){ if(Array.isArray(o)) return o.map(norm); if(o&&typeof o==='object'){ const r={}; for(const k in o){ const v=o[k]; r[k]=(['agent','from','proposed_by','by'].includes(k)&&typeof v==='string')?(ALIAS[v]||v):(k==='with'&&Array.isArray(v)?v.map(x=>ALIAS[x]||x):norm(v)); } return r; } return o; }
 
 async function loadData(){
@@ -36,11 +36,11 @@ const emptyMsg=t=>`<p style="color:#9fb0cf;text-align:center;margin:36px 10px">$
 function renderTop(){
   // current work
   const w=(DATA.work||[]).filter(x=>(x.progress==null||x.progress<100)); let s='';
-  for(const a of AGENTS){ const it=w.filter(x=>x.agent===a.id); if(!it.length) continue; for(const x of it){ const p=x.progress; s+=`<div class="card"><div class="row"><div class="av" style="background:${a.color}"></div><div><div class="nm">${a.name}</div><div class="rl">${a.role}</div></div></div><div class="wk">${x.task||''}</div><div class="pr"><i style="width:${p==null?0:p}%"></i></div><div class="pn">${p==null?'النسبة غير محددة':p+'%'}</div></div>`; } }
+  for(const a of AGENTS){ const it=w.filter(x=>x.agent===a.id); if(!it.length) continue; for(const x of it){ const p=x.progress; s+=`<div class="card"><div class="row"><div class="av" style="background:${a.color}"></div><div><div class="nm">${a.name}${a.id==='darah'?' · مصطفى':''}</div><div class="rl">${a.role}</div></div></div><div class="wk">${x.task||''}</div><div class="pr"><i style="width:${p==null?0:p}%"></i></div><div class="pn">${p==null?'النسبة غير محددة':p+'%'}</div></div>`; } }
   document.getElementById('v-work').innerHTML=s||emptyMsg('مفيش شغل شغّال دلوقتي');
   // idle
   const busy=new Set(w.map(x=>x.agent)); const idle=AGENTS.filter(a=>!busy.has(a.id)&&!['working','meeting'].includes(latest(a.id).state));
-  document.getElementById('v-idle').innerHTML=(idle.length?idle.map(a=>`<div class="card"><div class="row"><div class="av" style="background:${a.color}"></div><div><div class="nm">${a.name}</div><div class="rl">${a.role}</div></div></div><div class="stt"><span class="dot" style="background:#98a2b3"></span><b>فاضي${a.g==='f'?'ة':''}</b> · ${latest(a.id).text||''}</div></div>`).join(''):emptyMsg('كل الفريق مشغول دلوقتي'))+`<p class="cap">الفريق: ${AGENTS.length-idle.length} من ${AGENTS.length} مشغولين</p>`;
+  document.getElementById('v-idle').innerHTML=(idle.length?idle.map(a=>`<div class="card"><div class="row"><div class="av" style="background:${a.color}"></div><div><div class="nm">${a.name}${a.id==='darah'?' · مصطفى':''}</div><div class="rl">${a.role}</div></div></div><div class="stt"><span class="dot" style="background:#98a2b3"></span><b>فاضي${a.g==='f'?'ة':''}</b> · ${latest(a.id).text||''}</div></div>`).join(''):emptyMsg('كل الفريق مشغول دلوقتي'))+`<p class="cap">الفريق: ${AGENTS.length-idle.length} من ${AGENTS.length} مشغولين</p>`;
   // outputs
   const o=(DATA.outputs||[]).slice().sort((a,b)=>String(b.ts).localeCompare(String(a.ts))); let so=''; let cur='';
   for(const x of o){ const [day,hm]=x.ts?dayLabel(x.ts):['',''] ; if(day!==cur){cur=day; so+=`<h3>${day}</h3>`;} so+=`<div class="logrow"><span class="dot" style="background:${(AGENTS.find(a=>a.id===x.agent)||{}).color||'#888'}"></span><div><b>${nm(x.agent)}</b><div class="lg-tx">${x.title||''}${x.link?` · <a href="${x.link}" target="_blank" rel="noopener" style="color:#f0cf7a">فتح</a>`:''}</div></div><span class="tm">${hm}</span></div>`; }
@@ -69,7 +69,7 @@ function renderTop(){
   const id=(DATA.ideas||[]).slice().sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
   document.getElementById('v-idea').innerHTML=id.map(x=>{const t=ist[x.status]||ist.proposed; return `<div class="card"><div class="row"><div class="nm" style="flex:1">${x.title||''}</div><span class="chip" style="border-color:${t[1]};color:${t[1]}">${t[0]}</span></div>${x.note?`<div class="rl" style="margin-top:6px">${x.note}</div>`:''}</div>`}).join('')||emptyMsg('لسه مفيش أفكار من Angie');
   // goals
-  const gl=(DATA.goals||[]); document.getElementById('v-goal').innerHTML=(gl.map(x=>{const a=AGENTS.find(z=>z.id===x.agent)||{name:x.agent,color:'#888',role:''}; const p=x.progress; return `<div class="card"><div class="row"><div class="av" style="background:${a.color}"></div><div><div class="nm">${a.name}</div><div class="rl">${a.role}</div></div></div><div class="wk">${x.goal||''}</div><div class="pr"><i style="width:${p==null?0:p}%"></i></div><div class="pn">${p==null?'التقدّم غير محدد':p+'%'}${x.week?' · '+x.week:''}</div></div>`}).join('')||emptyMsg('لسه مفيش أهداف أسبوعية مسجّلة'));
+  const gl=(DATA.goals||[]); document.getElementById('v-goal').innerHTML=(gl.map(x=>{const a=AGENTS.find(z=>z.id===x.agent)||{name:x.agent,color:'#888',role:''}; const p=x.progress; return `<div class="card"><div class="row"><div class="av" style="background:${a.color}"></div><div><div class="nm">${a.name}${a.id==='darah'?' · مصطفى':''}</div><div class="rl">${a.role}</div></div></div><div class="wk">${x.goal||''}</div><div class="pr"><i style="width:${p==null?0:p}%"></i></div><div class="pn">${p==null?'التقدّم غير محدد':p+'%'}${x.week?' · '+x.week:''}</div></div>`}).join('')||emptyMsg('لسه مفيش أهداف أسبوعية مسجّلة'));
   renderAsk();
   document.getElementById('tb-pend').dataset.n=pend.length+hires.length; document.getElementById('tb-pend').classList.toggle('has',pend.length+hires.length>0);
 }
@@ -270,7 +270,7 @@ function makeChar(color, hairColor, opts={}){
 function setPose(g,p){ const u=g.userData; u.pose=p; u.legsS.visible=p!=='sit'; u.legsT.visible=p==='sit'; u.body.position.y = p==='sit'?.09:.33; }
 const CH={}; // by agent id
 const labels=document.getElementById('labels');
-function makeLabel(id){ const d=document.createElement('a'); d.className='pill'; d.target='_blank'; d.rel='noopener'; if(id!=='boss') d.href='https://agents-hq.pages.dev/?agent='+slug(id); d.innerHTML='<i></i><span class="n"></span><small></small>'; labels.appendChild(d); return d; }
+function makeLabel(id){ const d=document.createElement('a'); d.className='pill'; d.target='_blank'; d.rel='noopener'; if(id!=='boss') d.href='https://agents-hq.pages.dev/?agent='+slug(id); d.innerHTML='<i></i><span class="n"></span><small></small>'; labels.appendChild(d); if(id==='darah') d.title='Darah · مصطفى'; return d; }
 for(const a of AGENTS){ const g=makeChar(a.color,a.hair,{long:a.g==='f'}); office.add(g); CH[a.id]={g,a,pos:new THREE.Vector3(a.seat[0],0,a.seat[1]),path:[],target:null,pose:'sit',face:Math.PI,label:makeLabel(a.id),state:null,seatIdx:0}; g.position.copy(CH[a.id].pos); g.rotation.y=Math.PI; setPose(g,'sit'); }
 // Mohamed (boss), always at his desk
 const boss=makeChar('#1c2740','#1a1514',{suit:true,skin:'#e7b88a'}); boss.position.set(-1.0,0,3.33); boss.rotation.y=Math.PI; setPose(boss,'sit'); office.add(boss);
@@ -321,7 +321,7 @@ function updateChars(dt){ time+=dt;
 function arrive(c){ const d=c.dest; setPose(c.g,d.pose); c.pose=d.pose; if(d.pose==='sit') c.g.userData.body.position.y=.09; }
 
 /* ================= UI ================= */
-function renderTeam(){ const el=document.getElementById('v-team'); el.innerHTML=''; for(const a of AGENTS){ const ev=latest(a.id); const s=STATE[ev.state]; el.insertAdjacentHTML('beforeend',`<div class="card"><div class="row"><div class="av" style="background:${a.color}"></div><div><div class="nm">${a.name}</div><div class="rl">${a.role}</div></div></div><div class="stt"><span class="dot" style="background:${s.c}"></span><b>${a.g==='f'?s.f:s.m}</b> · ${ev.text||''}<span class="tm">${ev.t||''}${ev.approx?' تقريبًا':''}</span></div><a class="go" target="_blank" rel="noopener" href="https://agents-hq.pages.dev/?agent=${slug(a.id)}">توجيهات</a></div>`); } }
+function renderTeam(){ const el=document.getElementById('v-team'); el.innerHTML=''; for(const a of AGENTS){ const ev=latest(a.id); const s=STATE[ev.state]; el.insertAdjacentHTML('beforeend',`<div class="card"><div class="row"><div class="av" style="background:${a.color}"></div><div><div class="nm">${a.name}${a.id==='darah'?' · مصطفى':''}</div><div class="rl">${a.role}</div></div></div><div class="stt"><span class="dot" style="background:${s.c}"></span><b>${a.g==='f'?s.f:s.m}</b> · ${ev.text||''}<span class="tm">${ev.t||''}${ev.approx?' تقريبًا':''}</span></div><a class="go" target="_blank" rel="noopener" href="https://agents-hq.pages.dev/?agent=${slug(a.id)}">توجيهات</a></div>`); } }
 function renderBoard(){ const el=document.getElementById('v-board'); el.innerHTML=''; for(const [k,lab] of [...STAGES].reverse()){ const items=(DATA.board||[]).filter(b=>b.stage===k); el.insertAdjacentHTML('beforeend',`<h3>${lab} (${items.length})</h3>`); items.forEach(b=>el.insertAdjacentHTML('beforeend',`<div class="card"><div class="t"><span>${b.title}</span><span class="sb s-${k}">${lab}</span></div></div>`)); } }
 document.querySelectorAll('#tbar button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('nav button,.view,#tbar button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); b.scrollIntoView({inline:'center',block:'nearest'}); document.getElementById('v-'+b.dataset.v).classList.add('on'); });
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#tbar button').forEach(x=>x.classList.remove('on')); document.querySelectorAll('nav button,.view').forEach(x=>x.classList.remove('on')); b.classList.add('on'); document.getElementById('v-'+b.dataset.v).classList.add('on'); onResize(); });
