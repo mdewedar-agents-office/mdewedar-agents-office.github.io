@@ -45,9 +45,16 @@ function renderTop(){
   document.getElementById('v-out').innerHTML=so||emptyMsg('لسه مفيش مخرجات مسجّلة');
   // pending
   const pend=(DATA.pending||[]).filter(x=>x.status!=='done'); const hires=(DATA.positions||[]).filter(x=>x.status==='proposed');
-  let sp=''; for(const x of pend) sp+=`<div class="card"><div class="nm">${x.title||''}</div><div class="rl">${x.detail||''}</div><div class="pn">من ${nm(x.from)} · في انتظار قرارك</div></div>`;
+  const decs=Object.assign({},...(DATA.decisions||[]).map(d=>({[d.id]:d})), myDec());
+  let sp='';
+  for(const x of pend){
+    if(x.type==='video'){ const d=decs[x.id]; const pv=x.preview?`<a class="go" href="${x.preview}" target="_blank" rel="noopener" style="margin:8px 0 0">شاهد الفيديو</a>`:'<div class="pn">المعاينة بتوصلك على واتساب مع الفيديو</div>';
+      let act; if(d&&d.decision){ act=`<div class="ans">${d.decision==='approve'?'✅ وافقت. الفيديو في طريقه ليك على واتساب':'✏️ رفضت وطلبت تعديل: '+(d.comment||'').replace(/</g,'&lt;')}</div>`; }
+      else act=`<textarea data-c="${x.id}" rows="2" placeholder="تعليق أو التعديل المطلوب (لو هترفض)">${(DRAFT[x.id]||'').replace(/</g,'&lt;')}</textarea><div class="bt"><button class="go ok" data-d="approve" data-id="${x.id}">موافق</button><button class="go no" data-d="reject" data-id="${x.id}">ارفض وعدّل</button></div><div class="pn" id="dm-${x.id}"></div>`;
+      sp+=`<div class="card vid"><div class="nm">🎬 ${x.title||''}</div><div class="rl">${x.detail||''}</div>${pv}<div class="pn">من ${nm(x.from)} · مراجعة فيديو</div>${act}</div>`; }
+    else sp+=`<div class="card"><div class="nm">${x.title||''}</div><div class="rl">${x.detail||''}</div><div class="pn">من ${nm(x.from)} · في انتظار قرارك</div></div>`; }
   for(const x of hires) sp+=`<div class="card hire"><div class="nm">طلب توظيف: ${x.name||''} (${x.role||''})</div><div class="rl">${x.reason||''}</div><div class="pn">اقتراح من ${nm(x.proposed_by)} · في انتظار قرارك</div></div>`;
-  document.getElementById('v-pend').innerHTML=(sp||emptyMsg('مفيش حاجة مستنية موافقتك'))+'<p class="cap">القرار بيتاخد على واتساب، وبعدها الحالة هنا بتتحدّث.</p>';
+  const pe=document.getElementById('v-pend'); if(!(pe.contains(document.activeElement)&&document.activeElement.tagName==='TEXTAREA')){ pe.innerHTML=(sp||emptyMsg('مفيش حاجة مستنية موافقتك'))+'<p class="cap">قرارك بيوصل للشركة وبيتنفّذ، والفيديو الموافَق عليه بيتبعتلك على واتساب.</p>'; }
   // positions
   const pos=(DATA.positions||[]); const stl={proposed:['مقترح','#f0a92a'],approved:['اتوافق عليه','#2fbf71'],rejected:['اترفض','#e5534b']};
   document.getElementById('v-pos').innerHTML=(pos.map(x=>{const t=stl[x.status]||stl.proposed; return `<div class="card"><div class="row"><div><div class="nm">${x.name||''}</div><div class="rl">${x.role||''}</div></div><span class="chip" style="border-color:${t[1]};color:${t[1]}">${t[0]}</span></div><div class="wk">${x.reason||''}</div><div class="pn">اقتراح من ${nm(x.proposed_by)}</div></div>`}).join('')||emptyMsg('مفيش وظايف مفتوحة. لما الشغل يزيد عن طاقة الفريق، المديرة بتقترح أيجنت جديد هنا.'));
@@ -64,6 +71,16 @@ function renderTop(){
   renderAsk();
   document.getElementById('tb-pend').dataset.n=pend.length+hires.length; document.getElementById('tb-pend').classList.toggle('has',pend.length+hires.length>0);
 }
+const DRAFT={};
+function myDec(){ try{return JSON.parse(localStorage.getItem('officeDec')||'{}')}catch(e){return {}} }
+async function sendDecision(id,decision,comment){
+  let pin=localStorage.getItem('officePin'); if(pin===null){ pin=prompt('رمز الأمان (لو اتفقت عليه). سيبه فاضي لو مفيش')||''; localStorage.setItem('officePin',pin); }
+  const r=await fetch(ASK_URL,{method:'POST',headers:{Title:'office-decision'},body:JSON.stringify({type:'decision',id,decision,comment,pin,ts:new Date().toISOString()})}); if(!r.ok) throw 0;
+  const a=myDec(); a[id]={id,decision,comment}; localStorage.setItem('officeDec',JSON.stringify(a)); }
+document.addEventListener('input',e=>{ const c=e.target.dataset&&e.target.dataset.c; if(c) DRAFT[c]=e.target.value; });
+document.addEventListener('click',async e=>{ const b=e.target.closest&&e.target.closest('button[data-d]'); if(!b) return; const id=b.dataset.id, dec=b.dataset.d; const ta=document.querySelector(`textarea[data-c="${id}"]`); const comment=(ta&&ta.value.trim())||''; const msg=document.getElementById('dm-'+id);
+  if(dec==='reject'&&!comment){ msg.textContent='اكتب التعديل المطلوب الأول'; return; }
+  b.disabled=true; msg.textContent='بيتبعت...'; try{ await sendDecision(id,dec,comment); renderTop(); }catch(err){ b.disabled=false; msg.textContent='ما اتبعتش. جرّب تاني'; } });
 const ASK_URL='https://ntfy.sh/egal-office-q-1a71c131fd0aa1e6';
 function myQs(){ try{return JSON.parse(localStorage.getItem('officeQs')||'[]')}catch(e){return []} }
 function renderAsk(){ const el=document.getElementById('v-ask'); if(!el) return; const qa=DATA.qa||[]; const mine=myQs();
