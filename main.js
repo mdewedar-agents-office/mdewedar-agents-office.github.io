@@ -6,11 +6,11 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
    كل البيانات من ملف office.json (جنب الصفحة). غيّر الملف وارفعه تاني، والصفحة بتقراه كل دقيقة.
    events: آخر حدث لكل إيجنت (حسب t) هو اللي بيحدد مكانه وحالته. */
 const AGENTS = [
-  { id:'sara',    name:'سارة',   role:'ترندات',        color:'#ef6fa8', hair:'#3b2a22', g:'f', desk:[-2.8,-2.2] },
-  { id:'engy',    name:'إنجي',   role:'أفكار',         color:'#27b3a6', hair:'#5a3322', g:'f', desk:[-1.0,-2.2] },
-  { id:'yasmin',  name:'ياسمين', role:'مديرة أولى',    color:'#e0a92d', hair:'#1f1a1a', g:'f', desk:[ 0.9,-2.2] },
-  { id:'mustafa', name:'مصطفى',  role:'داتا',          color:'#3a7be0', hair:'#241c18', g:'m', desk:[-2.8,-0.3] },
-  { id:'farida',  name:'فريدة',  role:'فريق الفيديو',  color:'#8e5bd6', hair:'#2e1d3a', g:'f', desk:[-1.0,-0.3] },
+  { id:'sara',    name:'Sara',   role:'ترندات',        color:'#ef6fa8', hair:'#3b2a22', g:'f', desk:[-2.8,-2.2] },
+  { id:'engy',    name:'Engy',   role:'أفكار',         color:'#27b3a6', hair:'#5a3322', g:'f', desk:[-1.0,-2.2] },
+  { id:'yasmin',  name:'Yasmin', role:'مديرة أولى',    color:'#e0a92d', hair:'#1f1a1a', g:'f', desk:[ 0.9,-2.2] },
+  { id:'mustafa', name:'Mustafa',  role:'داتا',          color:'#3a7be0', hair:'#241c18', g:'m', desk:[-2.8,-0.3] },
+  { id:'farida',  name:'Farida',  role:'فريق الفيديو',  color:'#8e5bd6', hair:'#2e1d3a', g:'f', desk:[-1.0,-0.3] },
 ];
 const STATE = {
   working:{c:'#2fbf71', f:'شغّالة', m:'شغّال'},
@@ -65,7 +65,7 @@ function renderTop(){
   // ideas
   const ist={proposed:['مقترحة','#f0a92a'],approved:['موافق عليها','#2fbf71'],in_work:['بتتنفذ','#3a7be0'],rejected:['اترفضت','#e5534b']};
   const id=(DATA.ideas||[]).slice().sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
-  document.getElementById('v-idea').innerHTML=id.map(x=>{const t=ist[x.status]||ist.proposed; return `<div class="card"><div class="row"><div class="nm" style="flex:1">${x.title||''}</div><span class="chip" style="border-color:${t[1]};color:${t[1]}">${t[0]}</span></div>${x.note?`<div class="rl" style="margin-top:6px">${x.note}</div>`:''}</div>`}).join('')||emptyMsg('لسه مفيش أفكار من إنجي');
+  document.getElementById('v-idea').innerHTML=id.map(x=>{const t=ist[x.status]||ist.proposed; return `<div class="card"><div class="row"><div class="nm" style="flex:1">${x.title||''}</div><span class="chip" style="border-color:${t[1]};color:${t[1]}">${t[0]}</span></div>${x.note?`<div class="rl" style="margin-top:6px">${x.note}</div>`:''}</div>`}).join('')||emptyMsg('لسه مفيش أفكار من Engy');
   // goals
   const gl=(DATA.goals||[]); document.getElementById('v-goal').innerHTML=(gl.map(x=>{const a=AGENTS.find(z=>z.id===x.agent)||{name:x.agent,color:'#888',role:''}; const p=x.progress; return `<div class="card"><div class="row"><div class="av" style="background:${a.color}"></div><div><div class="nm">${a.name}</div><div class="rl">${a.role}</div></div></div><div class="wk">${x.goal||''}</div><div class="pr"><i style="width:${p==null?0:p}%"></i></div><div class="pn">${p==null?'التقدّم غير محدد':p+'%'}${x.week?' · '+x.week:''}</div></div>`}).join('')||emptyMsg('لسه مفيش أهداف أسبوعية مسجّلة'));
   renderAsk();
@@ -84,8 +84,8 @@ document.addEventListener('click',async e=>{ const b=e.target.closest&&e.target.
 const ASK_URL='https://ntfy.sh/egal-office-q-1a71c131fd0aa1e6';
 function myQs(){ try{return JSON.parse(localStorage.getItem('officeQs')||'[]')}catch(e){return []} }
 function renderAsk(){ const el=document.getElementById('v-ask'); if(!el) return; const qa=DATA.qa||[]; const mine=myQs();
-  let list=''; for(const q of mine.slice().reverse()){ const a=qa.find(z=>z.id===q.id); list+=`<div class="card"><div class="rl">سؤالك</div><div class="wk">${q.text.replace(/</g,'&lt;')}</div>${a&&a.answer?`<div class="ans"><b>ياسمين:</b> ${a.answer}</div>`:'<div class="pn">اتبعت. مستني ردّ ياسمين</div>'}</div>`; }
-  if(!el.querySelector('form')) el.innerHTML='<form id="askf"><div class="rl" style="margin:4px 2px 8px">اكتب سؤالك لياسمين (المديرة). الرد بيظهر هنا تحت لما ترد، وممكن ياخد وقت.</div><textarea id="askt" rows="3" placeholder="اكتب سؤالك هنا"></textarea><button type="submit" class="go" style="border:0;margin-top:8px">ابعت</button><div id="askm" class="pn"></div></form><div id="askl"></div>';
+  let list=''; for(const q of mine.slice().reverse()){ const a=qa.find(z=>z.id===q.id); list+=`<div class="card"><div class="rl">سؤالك</div><div class="wk">${q.text.replace(/</g,'&lt;')}</div>${a&&a.answer?`<div class="ans"><b>Yasmin:</b> ${a.answer}</div>`:'<div class="pn">اتبعت. مستني ردّ Yasmin</div>'}</div>`; }
+  if(!el.querySelector('form')) el.innerHTML='<form id="askf"><div class="rl" style="margin:4px 2px 8px">اكتب سؤالك لـ Yasmin (المديرة). الرد بيظهر هنا تحت لما ترد، وممكن ياخد وقت.</div><textarea id="askt" rows="3" placeholder="اكتب سؤالك هنا"></textarea><button type="submit" class="go" style="border:0;margin-top:8px">ابعت</button><div id="askm" class="pn"></div></form><div id="askl"></div>';
   el.querySelector('#askl').innerHTML=list;
   const f=el.querySelector('#askf'); if(!f.onsubmit) f.onsubmit=async e=>{ e.preventDefault(); const t=el.querySelector('#askt').value.trim(); if(!t) return; const id='q'+Date.now().toString(36); const msg=el.querySelector('#askm'); msg.textContent='بيتبعت...'; try{ const r=await fetch(ASK_URL,{method:'POST',headers:{Title:'office-question'},body:JSON.stringify({id,agent:'yasmin',text:t,ts:new Date().toISOString()})}); if(!r.ok) throw 0; const a=myQs(); a.push({id,text:t}); localStorage.setItem('officeQs',JSON.stringify(a)); el.querySelector('#askt').value=''; msg.textContent='اتبعت'; renderAsk(); }catch(err){ msg.textContent='ما اتبعتش. جرّب تاني'; } }; }
 function latest(id){
@@ -272,7 +272,7 @@ function makeLabel(id){ const d=document.createElement('a'); d.className='pill';
 for(const a of AGENTS){ const g=makeChar(a.color,a.hair,{long:a.g==='f'}); office.add(g); CH[a.id]={g,a,pos:new THREE.Vector3(a.seat[0],0,a.seat[1]),path:[],target:null,pose:'sit',face:Math.PI,label:makeLabel(a.id),state:null,seatIdx:0}; g.position.copy(CH[a.id].pos); g.rotation.y=Math.PI; setPose(g,'sit'); }
 // Mohamed (boss), always at his desk
 const boss=makeChar('#1c2740','#1a1514',{suit:true,skin:'#e7b88a'}); boss.position.set(-1.0,0,3.33); boss.rotation.y=Math.PI; setPose(boss,'sit'); office.add(boss);
-const bossLabel=makeLabel('boss'); bossLabel.querySelector('i').style.background='#d4a843'; bossLabel.querySelector('.n').textContent='محمد'; bossLabel.querySelector('small').textContent='المدير';
+const bossLabel=makeLabel('boss'); bossLabel.querySelector('i').style.background='#d4a843'; bossLabel.querySelector('.n').textContent='Mohamed'; bossLabel.querySelector('small').textContent='المدير';
 
 const COFFEE=[[3.1,-2.4],[2.5,-2.5],[3.7,-2.1]]; const BOSS_SPOTS=[[-2.0,2.7],[-0.1,2.7],[-1.6,1.8],[-0.4,1.8],[-1.0,1.6]];
 const AISLE=[0.6,0.9];
