@@ -9,7 +9,33 @@ Optional second output keys can be set by editing meta/board in the input file.
 """
 import sys, json, datetime as dt
 cur = json.load(open(sys.argv[1])); new = json.load(open(sys.argv[2]))
-ev = cur.get('events', []) + new
+if isinstance(new, list): new = {'events': new}
+# Optional keys in new_events.json (dict form):
+#   events:   list, appended (history)
+#   work:     list of {agent, task, progress 0-100 or null, ts}   REPLACES current list
+#   pending:  list of {id, title, detail, from, ts, status}        REPLACES current list
+#   positions:list of {id, name, role, reason, proposed_by, ts, status: proposed|approved|rejected}  REPLACES
+#   outputs:  list of {agent, title, ts, [link]}                   APPENDED (dedupe, keep newest 100)
+#   meta:     dict merged into meta (e.g. status text)
+for k in ('work', 'pending', 'positions', 'goals'):
+    if k in new: cur[k] = new[k]
+if 'outputs' in new:
+    o = {(x['agent'], x['title'], x.get('ts')): x for x in cur.get('outputs', []) + new['outputs']}
+    cur['outputs'] = sorted(o.values(), key=lambda x: x.get('ts', ''), reverse=True)[:100]
+#   goals:    list of {agent, goal, progress 0-100 or null, week}     REPLACES
+#   ideas:    list of {id, title, status: proposed|approved|in_work|rejected, ts, note}  merged by id
+#   meetings: list of {ts, title, with:[ids], decisions:[text]}     APPENDED (dedupe by ts+title, keep 60)
+#   qa:       list of {id, question, answer, ts}  merged by id (answer fills the page's Ask tab; question ids come from the ntfy topic)
+for k, key in (('ideas', 'id'), ('qa', 'id')):
+    if k in new:
+        d = {x[key]: x for x in cur.get(k, [])}
+        for x in new[k]: d[x[key]] = x
+        cur[k] = sorted(d.values(), key=lambda x: x.get('ts', ''), reverse=True)[:100]
+if 'meetings' in new:
+    d = {(x.get('ts'), x.get('title')): x for x in cur.get('meetings', []) + new['meetings']}
+    cur['meetings'] = sorted(d.values(), key=lambda x: x.get('ts', ''), reverse=True)[:60]
+cur.setdefault('meta', {}).update(new.get('meta', {}))
+ev = cur.get('events', []) + new.get('events', [])
 seen = set(); out = []
 for e in sorted(ev, key=lambda e: e.get('ts', ''), reverse=True):
     k = (e.get('agent'), e.get('ts'), e.get('text'))
