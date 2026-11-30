@@ -1,0 +1,26 @@
+{
+ "updated": "2026-12-01T00:17:04+02:00",
+ "portfolio": [
+  {
+   "ticker": "TALM",
+   "status": "held"
+  },
+  {
+   "ticker": "ORAS",
+   "status": "held"
+  },
+  {
+   "ticker": "MASR",
+   "status": "held"
+  },
+  {
+   "ticker": "FWRY",
+   "status": "held"
+  },
+  {
+   "ticker": "ABUK",
+   "status": "held"
+  }
+ ],
+ "history": []
+}
