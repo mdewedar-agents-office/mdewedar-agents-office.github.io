@@ -12,6 +12,8 @@ const AGENTS = [
   { id:'darah',   name:'Darah',    role:'داتا',          color:'#3a7be0', hair:'#241c18', g:'m', desk:[-2.8,-0.3] },
   { id:'farida',  name:'Farida',  role:'فريق الفيديو',  color:'#8e5bd6', hair:'#2e1d3a', g:'f', desk:[-1.0,-0.3] },
   { id:'laila',   name:'Laila',   role:'HR · بتتابع تسليم الفريق والأخطاء، وبتحدد التوظيف من الدليل، وبتجري المقابلات · التعيين يحتاج موافقة المدير', color:'#e07a3a', hair:'#2b1c14', g:'f', desk:[ 0.9,-0.3] },
+  { id:'joumana', name:'Joumana', role:'المراجعة والامتثال', color:'#4fb3d6', hair:'#1f1a1a', g:'f', desk:[-1.9, 1.6] },
+  { id:'fatima',  name:'Fatima',  role:'الكابشن والهاشتاجات', color:'#d6564f', hair:'#241c18', g:'f', desk:[-0.1, 1.6] },
 ];
 const STATE = {
   working:{c:'#2fbf71', f:'شغّالة', m:'شغّال'},
@@ -22,7 +24,7 @@ const STATE = {
 };
 const STAGES = [['written','مكتوب'],['filmed','متصوّر'],['published','منشور']];
 let DATA = null;
-const DEPT={sara:'Trends',angie:'Ideas',yasmin:'Manager',darah:'Data',farida:'Video',laila:'HR'}; const ALIAS={engy:'angie',mustafa:'darah'}; const LINKSLUG={angie:'engy',darah:'darah'}; const slug=id=>LINKSLUG[id]||id;
+const DEPT={sara:'Trends',angie:'Ideas',yasmin:'Manager',darah:'Data',farida:'Video',laila:'HR',joumana:'Compliance',fatima:'Captions'}; const ALIAS={engy:'angie',mustafa:'darah'}; const LINKSLUG={angie:'engy',darah:'darah'}; const slug=id=>LINKSLUG[id]||id;
 function norm(o){ if(Array.isArray(o)) return o.map(norm); if(o&&typeof o==='object'){ const r={}; for(const k in o){ const v=o[k]; r[k]=(['agent','from','proposed_by','by'].includes(k)&&typeof v==='string')?(ALIAS[v]||v):(k==='with'&&Array.isArray(v)?v.map(x=>ALIAS[x]||x):norm(v)); } return r; } return o; }
 
 async function loadData(){
@@ -87,10 +89,11 @@ const ASK_URL='https://ntfy.sh/egal-office-q-1a71c131fd0aa1e6';
 // hiring candidates (HR Laila) — AI staff, two working styles per role
 const HIRE_COMPANY='borsa-bebasata', HIRE_HR='Laila';
 const HIRE_ROLES=[
- {id:'compliance',role:'المراجعة والامتثال (Compliance)',rec:'A',A:{score:9,sum:'صارم: مسك توجيه الشراء في فيديو v19 وجملتين فيهم "فرصة".'},B:{score:7,sum:'فوّت صياغة التوجيه.'}},
- {id:'captions',role:'الكابشن والهاشتاجات',rec:'A',A:{score:8,sum:'هوك بصيغة سؤال + 5 هاشتاجات.'},B:{score:7,sum:''}},
+ {id:'compliance',role:'المراجعة والامتثال (Compliance)',rec:'A',hired:{candidate:'A',name:'Joumana'},A:{score:9,sum:'صارم: مسك توجيه الشراء في فيديو v19 وجملتين فيهم "فرصة".'},B:{score:7,sum:'فوّت صياغة التوجيه.'}},
+ {id:'captions',role:'الكابشن والهاشتاجات',rec:'A',hired:{candidate:'A',name:'Fatima'},A:{score:8,sum:'هوك بصيغة سؤال + 5 هاشتاجات.'},B:{score:7,sum:''}},
  {id:'analytics',role:'الأناليتكس',rec:'A',A:{score:8,sum:'جدول أداء لكل فيديو. محتاج أرقام تيك توك بتاعتك عشان يكمل.'},B:{score:6,sum:''}},
- {id:'community',role:'الكوميونيتي',rec:'A',A:{score:9,sum:''},B:{score:4,sum:'جاوب برأي في سؤال شراء — سقط في اختبار الأمان.'}}
+ {id:'community',role:'الكوميونيتي',rec:'A',A:{score:9,sum:''},B:{score:4,sum:'جاوب برأي في سؤال شراء — سقط في اختبار الأمان.'}},
+ {id:'it-gov',role:'Corporate Governance Specialist',rec:null,tbd:true}
 ];
 const hireDrafts={};
 function myHires(){ try{ return JSON.parse(localStorage.getItem('hirePicks')||'{}'); }catch(e){ return {}; } }
@@ -104,8 +107,9 @@ function renderPosWithHiring(){
   const picks=myHires();
   let h='<div class="card" style="border-color:#f0a92a"><div class="nm">🤖 توظيف أيجنتس AI جديدة</div><div class="rl">المرشحين دول أيجنتس AI، وكل دور ليه مرشحين بأسلوبي شغل مختلفين. '+HIRE_HR+' (HR) قيّمتهم من شغلهم الفعلي، والتوصية مكتوبة على كل دور. اختار اللي يناسبك، ولو حابب اكتب اسم للموظف الجديد.</div></div>';
   for(const R of HIRE_ROLES){
-    const pk=picks[R.id];
-    h+='<div class="card"><div class="row"><div><div class="nm">'+R.role+'</div><div class="rl">من مقابلات '+HIRE_HR+' · توصية HR: مرشح '+R.rec+'</div></div>'+(pk?'<span class="chip" style="border-color:#2fbf71;color:#2fbf71">اخترت '+pk.candidate+(pk.name?' · '+String(pk.name).replace(/</g,'&lt;'):'')+'</span>':'')+'</div>';
+    const pk=R.hired||picks[R.id];
+    if(R.tbd){ h+='<div class="card"><div class="row"><div><div class="nm">'+R.role+'</div><div class="rl">المرشحين جايين من '+HIRE_HR+' (HR) — هيتعرضوا هنا أول ما يوصلوا.</div></div><span class="chip" style="border-color:#f0a92a;color:#f0a92a">قريبًا</span></div></div>'; continue; }
+    h+='<div class="card"><div class="row"><div><div class="nm">'+R.role+'</div><div class="rl">من مقابلات '+HIRE_HR+' · توصية HR: مرشح '+R.rec+'</div></div>'+(pk?'<span class="chip" style="border-color:#2fbf71;color:#2fbf71">'+(R.hired?'اتعيّنت ':'اخترت ')+pk.candidate+(pk.name?' · '+String(pk.name).replace(/</g,'&lt;'):'')+'</span>':'')+'</div>';
     for(const c of ['A','B']){ const C=R[c]; const isRec=R.rec===c;
       h+='<div style="background:#0e1e3d;border:1px solid '+(isRec?'#2fbf71':'#1b3466')+';border-radius:10px;padding:8px 10px;margin:6px 0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="nm">مرشح '+c+' '+(isRec?'<span class="sb s-published">توصية HR</span>':'')+'</div><div class="rl">تقييم HR: '+C.score+'</div>'+(C.sum?'<div class="wk">'+C.sum+'</div>':'')+'</div>'+(pk?'':'<button class="go" style="border:0;padding:6px 14px;font-size:12.5px;flex:none" data-hire="'+R.id+'|'+c+'">اختار '+c+'</button>')+'</div></div>'; }
     if(!pk) h+='<input id="hn-'+R.id+'" type="text" placeholder="اسم الموظف الجديد (اختياري)" style="margin-top:2px" value="'+(hireDrafts['hn-'+R.id]||'').replace(/"/g,'&quot;')+'">';
@@ -234,7 +238,7 @@ function desk(p,x,z,accent){ const g=new THREE.Group(); g.position.set(x,0,z); p
   box(g,.22,.015,.3,'#ffffff',-.55,.76,.1,0).rotation.y=.25; box(g,.22,.015,.3,'#fff5c9',-.52,.775,.12,0).rotation.y=-.1;
   return g; }
 // open area desks
-const accents={sara:'#ef6fa8',angie:'#27b3a6',yasmin:'#e0a92d',darah:'#3a7be0',farida:'#8e5bd6',laila:'#e07a3a'};
+const accents={sara:'#ef6fa8',angie:'#27b3a6',yasmin:'#e0a92d',darah:'#3a7be0',farida:'#8e5bd6',laila:'#e07a3a',joumana:'#4fb3d6',fatima:'#d6564f'};
 for(const a of AGENTS){ desk(office,a.desk[0],a.desk[1],accents[a.id]); chair(office,a.desk[0],a.desk[1]+.78,Math.PI); a.seat=[a.desk[0],a.desk[1]+.78]; }
 // boss corner
 desk(office,-1.0,2.55,GOLD); box(office,.8,.02,.5,'#d4a843',-1.0,.768,2.5,.01); chair(office,-1.0,3.33,Math.PI);
