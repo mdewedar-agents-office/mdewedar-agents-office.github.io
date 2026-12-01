@@ -11,6 +11,7 @@ const AGENTS = [
   { id:'yasmin',  name:'Yasmin', role:'مديرة أولى',    color:'#e0a92d', hair:'#1f1a1a', g:'f', desk:[ 0.9,-2.2] },
   { id:'darah',   name:'Darah',    role:'داتا',          color:'#3a7be0', hair:'#241c18', g:'m', desk:[-2.8,-0.3] },
   { id:'farida',  name:'Farida',  role:'فريق الفيديو',  color:'#8e5bd6', hair:'#2e1d3a', g:'f', desk:[-1.0,-0.3] },
+  { id:'laila',   name:'Laila',   role:'الموارد البشرية', color:'#e07a3a', hair:'#2b1c14', g:'f', desk:[ 0.9,-0.3] },
 ];
 const STATE = {
   working:{c:'#2fbf71', f:'شغّالة', m:'شغّال'},
@@ -21,7 +22,7 @@ const STATE = {
 };
 const STAGES = [['written','مكتوب'],['filmed','متصوّر'],['published','منشور']];
 let DATA = null;
-const DEPT={sara:'Trends',angie:'Ideas',yasmin:'Manager',darah:'Data',farida:'Video'}; const ALIAS={engy:'angie',mustafa:'darah'}; const LINKSLUG={angie:'engy',darah:'darah'}; const slug=id=>LINKSLUG[id]||id;
+const DEPT={sara:'Trends',angie:'Ideas',yasmin:'Manager',darah:'Data',farida:'Video',laila:'HR'}; const ALIAS={engy:'angie',mustafa:'darah'}; const LINKSLUG={angie:'engy',darah:'darah'}; const slug=id=>LINKSLUG[id]||id;
 function norm(o){ if(Array.isArray(o)) return o.map(norm); if(o&&typeof o==='object'){ const r={}; for(const k in o){ const v=o[k]; r[k]=(['agent','from','proposed_by','by'].includes(k)&&typeof v==='string')?(ALIAS[v]||v):(k==='with'&&Array.isArray(v)?v.map(x=>ALIAS[x]||x):norm(v)); } return r; } return o; }
 
 async function loadData(){
@@ -194,7 +195,7 @@ function desk(p,x,z,accent){ const g=new THREE.Group(); g.position.set(x,0,z); p
   box(g,.22,.015,.3,'#ffffff',-.55,.76,.1,0).rotation.y=.25; box(g,.22,.015,.3,'#fff5c9',-.52,.775,.12,0).rotation.y=-.1;
   return g; }
 // open area desks
-const accents={sara:'#ef6fa8',angie:'#27b3a6',yasmin:'#e0a92d',darah:'#3a7be0',farida:'#8e5bd6'};
+const accents={sara:'#ef6fa8',angie:'#27b3a6',yasmin:'#e0a92d',darah:'#3a7be0',farida:'#8e5bd6',laila:'#e07a3a'};
 for(const a of AGENTS){ desk(office,a.desk[0],a.desk[1],accents[a.id]); chair(office,a.desk[0],a.desk[1]+.78,Math.PI); a.seat=[a.desk[0],a.desk[1]+.78]; }
 // boss corner
 desk(office,-1.0,2.55,GOLD); box(office,.8,.02,.5,'#d4a843',-1.0,.768,2.5,.01); chair(office,-1.0,3.33,Math.PI);
