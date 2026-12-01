@@ -2,7 +2,7 @@
  "meta": {
   "status": "الفريق شغّال على فيديوهات الأسبوع",
   "sample": false,
-  "updated": "2026-12-01T22:25:05+02:00",
+  "updated": "2026-12-01T22:27:06+02:00",
   "note": "كل تسجيل في السجل بيمثل شغل حقيقي بس."
  },
  "events": [
@@ -426,18 +426,6 @@
  ],
  "pending": [
   {
-   "id": "c14",
-   "type": "video",
-   "title": "رد على تعليق: إيه هو EGX100 وإزاي تعرف الـ٣٠ والـ٧٠ شركة؟",
-   "detail": "مدة 37 ثانية. صوت Charon. معلومات من موقع البورصة المصرية. تعليمي مش توصية. رد على @Commander7",
-   "from": "farida",
-   "video": "videos/c14.mp4",
-   "poster": "videos/c14_poster.jpg",
-   "duration": 36.86,
-   "ts": "2026-12-01T22:23:00+02:00",
-   "status": "waiting"
-  },
-  {
    "id": "c15",
    "type": "video",
    "title": "رد على تعليق: فين مؤشر الشريعة؟ إيه هو EGX33",
@@ -459,6 +447,18 @@
    "poster": "videos/v13p_poster.jpg",
    "duration": 33.06,
    "ts": "2026-12-01T22:27:00+02:00",
+   "status": "waiting"
+  },
+  {
+   "id": "v22n",
+   "type": "video",
+   "title": "٣ غلطات بتخسّر المبتدئين أول سنة (نسخة جديدة سريعة)",
+   "detail": "مدة 37 ثانية. صوت Charon. أمثلة تعليمية، مش توصية",
+   "from": "farida",
+   "video": "videos/v22n.mp4",
+   "poster": "videos/v22n_poster.jpg",
+   "duration": 37.54,
+   "ts": "2026-12-01T22:29:00+02:00",
    "status": "waiting"
   }
  ],
