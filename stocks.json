@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T14:23:27+02:00",
+ "updated": "2026-12-01T14:49:08+02:00",
  "source": "EGX Trading Pro.xlsx",
  "dashboard": {
   "closed": 51,
@@ -298,95 +298,95 @@
    "stock": "MASR",
    "type": "Weekly",
    "entry_date": "2026-07-14",
-   "days_open": 139,
+   "days_open": 140,
    "entry": 7.73794,
    "stop": 7.5058017999999995,
    "target": 8.6616,
-   "current": 6.74,
+   "current": 6.7,
    "risk_pct": 0.007971091663716663,
-   "r_now": -4.298904704180516,
+   "r_now": -4.471215853314955,
    "alerts": "AT/BELOW STOP TIME STOP",
    "pct_equity": 0.2657030554572215,
    "sector": "Real Estate",
    "suggested_stop": 7.5058017999999995,
    "flag": "OVERSIZED STOP HIT",
-   "price_date": "2026-11-30"
+   "price_date": "2026-12-01"
   },
   {
    "n": 2,
    "stock": "TALM",
    "type": "Weekly",
    "entry_date": "2026-09-15",
-   "days_open": 76,
+   "days_open": 77,
    "entry": 21.16,
    "stop": 20.525199999999998,
    "target": 22.8528,
-   "current": 20.23,
+   "current": 20.63,
    "risk_pct": 0.010098754497322428,
-   "r_now": -1.4650283553875185,
-   "alerts": "AT/BELOW STOP TIME STOP",
+   "r_now": -0.8349086326402008,
+   "alerts": "TIME STOP",
    "pct_equity": 0.3366251499107465,
    "sector": "Education",
    "suggested_stop": 20.525199999999998,
-   "flag": "OVERSIZED STOP HIT",
-   "price_date": "2026-11-30"
+   "flag": "OVERSIZED NEAR STOP",
+   "price_date": "2026-12-01"
   },
   {
    "n": 3,
    "stock": "ABUK",
    "type": "Weekly",
    "entry_date": "2026-11-15",
-   "days_open": 15,
+   "days_open": 16,
    "entry": 78.14857,
    "stop": 75.8041129,
    "target": 84.9528,
-   "current": 72,
+   "current": 70.5,
    "risk_pct": 0.005182821350864722,
-   "r_now": -2.6225986391476335,
+   "r_now": -3.262405611943169,
    "alerts": "AT/BELOW STOP TIME STOP",
    "pct_equity": 0.17276071169549076,
    "sector": "Fertilizers & Chemicals",
    "suggested_stop": 75.8041129,
    "flag": "STOP HIT",
-   "price_date": "2026-11-30"
+   "price_date": "2026-12-01"
   },
   {
    "n": 4,
    "stock": "FWRY",
    "type": "Weekly",
    "entry_date": "2026-11-16",
-   "days_open": 14,
+   "days_open": 15,
    "entry": 17.604,
    "stop": 17.075879999999998,
    "target": 19.01232,
-   "current": 18,
+   "current": 18.49,
    "risk_pct": 0.004182629262442684,
-   "r_now": 0.7498295841854121,
-   "alerts": null,
+   "r_now": 1.6776490191623061,
+   "alerts": "TIME STOP",
    "pct_equity": 0.13942097541475582,
    "sector": "Fintech & Tech",
-   "suggested_stop": 17.099999999999998,
+   "suggested_stop": 17.565499999999997,
    "flag": null,
-   "price_date": "2026-11-30"
+   "price_date": "2026-12-01"
   },
   {
    "n": 5,
    "stock": "ORAS",
    "type": "Weekly",
    "entry_date": "2026-11-26",
-   "days_open": 4,
+   "days_open": 5,
    "entry": 770.314,
    "stop": 747.20458,
    "target": 831.93912,
-   "current": 785,
+   "current": 782.52,
    "risk_pct": 0.0025464077355298828,
-   "r_now": 0.6354984244520215,
+   "r_now": 0.5281828795357052,
    "alerts": null,
    "pct_equity": 0.08488025785099608,
    "sector": "Industrial & Construction",
    "suggested_stop": 747.20458,
    "flag": null,
-   "price_date": "2026-11-30"
+   "price_date": "2026-12-01"
   }
  ],
  "history": [
@@ -1579,9 +1579,9 @@
    "date_added": "2026-11-19",
    "entered": null,
    "notes": "EXAMPLE - overwrite with your own trade idea",
-   "current": 785,
-   "current_date": "2026-11-30",
-   "change_pct": 0.64
+   "current": 782.52,
+   "current_date": "2026-12-01",
+   "change_pct": -0.32
   },
   {
    "priority": 3,
@@ -1597,9 +1597,9 @@
    "date_added": null,
    "entered": null,
    "notes": null,
-   "current": 86,
-   "current_date": "2026-11-30",
-   "change_pct": 6.17
+   "current": 87,
+   "current_date": "2026-12-01",
+   "change_pct": 1.16
   },
   {
    "priority": 2,
@@ -1615,9 +1615,9 @@
    "date_added": null,
    "entered": null,
    "notes": null,
-   "current": 120.84,
-   "current_date": "2026-11-30",
-   "change_pct": -0.13
+   "current": 120,
+   "current_date": "2026-12-01",
+   "change_pct": -0.7
   },
   {
    "priority": null,
@@ -1633,9 +1633,9 @@
    "date_added": null,
    "entered": null,
    "notes": null,
-   "current": 388.11,
-   "current_date": "2026-11-30",
-   "change_pct": 1.33
+   "current": 379.06,
+   "current_date": "2026-12-01",
+   "change_pct": -2.33
   }
  ],
  "sectors": [
@@ -1782,7 +1782,7 @@
    "status": "held"
   }
  ],
- "prices_date": "2026-11-30",
+ "prices_date": "2026-12-01",
  "prices_source": "TradingView scanner EGX daily close (same as report)",
  "privacy": "money-masked"
 }
