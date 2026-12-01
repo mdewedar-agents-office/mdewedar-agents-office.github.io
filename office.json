@@ -2,7 +2,7 @@
  "meta": {
   "status": "الفريق شغّال على فيديوهات الأسبوع",
   "sample": false,
-  "updated": "2026-12-01T13:50:00+02:00",
+  "updated": "2026-12-01T13:55:06+02:00",
   "note": "كل تسجيل في السجل بيمثل شغل حقيقي بس."
  },
  "events": [
@@ -221,31 +221,34 @@
    "id": "v1",
    "type": "video",
    "title": "اكتتاب اتغطى 49 مرة - يعني إيه وإزاي تدخل فيه",
-   "detail": "فيديو 1 من خطة الثلاثاء - 53 ثانية - اتسجل تاني بالصوت القديم",
+   "detail": "فيديو 1 من خطة الثلاثاء - 49 ثانية - اتسجل تاني بالصوت القديم",
    "from": "farida",
    "video": "videos/v1.mp4",
    "ts": "2026-12-01T13:45:00+02:00",
-   "status": "waiting"
+   "status": "waiting",
+   "poster": "videos/v1_poster.jpg"
   },
   {
    "id": "v2",
    "type": "video",
    "title": "أعلى 5 أسهم في نوفمبر",
-   "detail": "فيديو 2 من خطة الثلاثاء - 48 ثانية - اتسجل تاني بالصوت القديم",
+   "detail": "فيديو 2 من خطة الثلاثاء - 47 ثانية - اتسجل تاني بالصوت القديم",
    "from": "farida",
    "video": "videos/v2.mp4",
    "ts": "2026-12-01T13:46:00+02:00",
-   "status": "waiting"
+   "status": "waiting",
+   "poster": "videos/v2_poster.jpg"
   },
   {
    "id": "v3",
    "type": "video",
    "title": "السهم غالي ولا رخيص؟ P/E و EPS",
-   "detail": "فيديو 3 من خطة الثلاثاء - 49 ثانية - اتسجل تاني بالصوت القديم",
+   "detail": "فيديو 3 من خطة الثلاثاء - 42 ثانية - اتسجل تاني بالصوت القديم",
    "from": "farida",
    "video": "videos/v3.mp4",
    "ts": "2026-12-01T13:47:00+02:00",
-   "status": "waiting"
+   "status": "waiting",
+   "poster": "videos/v3_poster.jpg"
   }
  ],
  "positions": [],
