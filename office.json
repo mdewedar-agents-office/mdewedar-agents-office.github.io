@@ -2,7 +2,7 @@
  "meta": {
   "status": "الفريق شغّال على فيديوهات الأسبوع",
   "sample": false,
-  "updated": "2026-12-01T22:28:39+02:00",
+  "updated": "2026-12-01T22:39:34+02:00",
   "note": "كل تسجيل في السجل بيمثل شغل حقيقي بس."
  },
  "events": [
@@ -426,39 +426,15 @@
  ],
  "pending": [
   {
-   "id": "c15n",
+   "id": "c14n",
    "type": "video",
-   "title": "مؤشر الشريعة EGX33: إيه هو وإزاي بيتحدد",
-   "detail": "مدة 41 ثانية. صوت Charon. من موقع البورصة المصرية، ضوابط وقت الإطلاق 2024. تعليمي مش توصية. بدون افتتاحية رد على تعليق",
+   "title": "EGX100: إيه هو وإزاي تعرف الشركات اللي فيه",
+   "detail": "مدة 40 ثانية. نفس صوت الفيديوهات الأولى. من موقع البورصة المصرية. تعليمي مش توصية",
    "from": "farida",
-   "video": "videos/c15n.mp4",
-   "poster": "videos/c15n_poster.jpg",
-   "duration": 40.78,
-   "ts": "2026-12-01T22:31:00+02:00",
-   "status": "waiting"
-  },
-  {
-   "id": "v13p",
-   "type": "video",
-   "title": "التحليل الفني فيديو ١٣: خطة التداول قبل الصفقة",
-   "detail": "مدة 33 ثانية. صوت Charon. رسم توضيحي، تعليمي مش توصية",
-   "from": "farida",
-   "video": "videos/v13p.mp4",
-   "poster": "videos/v13p_poster.jpg",
-   "duration": 33.06,
-   "ts": "2026-12-01T22:27:00+02:00",
-   "status": "waiting"
-  },
-  {
-   "id": "v22n",
-   "type": "video",
-   "title": "٣ غلطات بتخسّر المبتدئين أول سنة (نسخة جديدة سريعة)",
-   "detail": "مدة 37 ثانية. صوت Charon. أمثلة تعليمية، مش توصية",
-   "from": "farida",
-   "video": "videos/v22n.mp4",
-   "poster": "videos/v22n_poster.jpg",
-   "duration": 37.54,
-   "ts": "2026-12-01T22:29:00+02:00",
+   "video": "videos/c14n.mp4",
+   "poster": "videos/c14n_poster.jpg",
+   "duration": 40.26,
+   "ts": "2026-12-01T22:40:00+02:00",
    "status": "waiting"
   }
  ],
