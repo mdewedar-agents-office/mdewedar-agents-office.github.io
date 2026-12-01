@@ -422,8 +422,10 @@ function updateLabels(){ const r=stage.getBoundingClientRect(); const items=[]; 
   v.set(-1.0,1.95,3.33); office.localToWorld(v); items.push([bossLabel,v.clone()]);
   const placed=[];
   items.forEach(([el,p])=>{ p.project(camera); let x=(p.x*.5+.5)*r.width, y=(-p.y*.5+.5)*r.height; const w=el.offsetWidth, h=el.offsetHeight; let rx=x-w/2, ry=y-h-4;
-    for(const q of placed){ if(Math.abs(rx-q.x)<(w+q.w)/2+2 && Math.abs(ry-q.y)<h+2) ry=q.y-h-3; }
-    rx=Math.max(4,Math.min(r.width-w-4,rx)); placed.push({x:rx,y:ry,w}); el.style.transform=`translate(${rx}px,${ry}px)`; el.style.zIndex=Math.round(1000-p.z*500); }); }
+    for(let tries=0;tries<12;tries++){ let hit=null;
+      for(const q of placed){ if(Math.abs(rx-q.x)<(w+q.w)/2+2 && Math.abs(ry-q.y)<(h+q.h)/2+2){ hit=q; break; } }
+      if(!hit) break; ry=hit.y-h-3; }
+    rx=Math.max(4,Math.min(r.width-w-4,rx)); ry=Math.max(2,ry); placed.push({x:rx,y:ry,w,h}); el.style.transform=`translate(${rx}px,${ry}px)`; el.style.zIndex=Math.round(1000-p.z*500); }); }
 (function(){ const ray=new THREE.Raycaster(); const p=new THREE.Vector2(); let d0=null;
   const el=renderer.domElement; el.addEventListener('pointerdown',e=>{ d0=[e.clientX,e.clientY,Date.now()]; });
   el.addEventListener('pointerup',e=>{ if(!d0||Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>8||Date.now()-d0[2]>600) return; const r=el.getBoundingClientRect(); p.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(p,camera);
