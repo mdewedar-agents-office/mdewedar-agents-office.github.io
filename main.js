@@ -94,7 +94,8 @@ const HIRE_ROLES=[
  {id:'compliance',role:'المراجعة والامتثال (Compliance)',rec:'A',hired:{candidate:'A',name:'Joumana'},A:{score:9,sum:'صارم: مسك توجيه الشراء في فيديو v19 وجملتين فيهم "فرصة".'},B:{score:7,sum:'فوّت صياغة التوجيه.'}},
  {id:'captions',role:'الكابشن والهاشتاجات',rec:'A',hired:{candidate:'A',name:'Fatima'},A:{score:8,sum:'هوك بصيغة سؤال + 5 هاشتاجات.'},B:{score:7,sum:''}},
  {id:'analytics',role:'الأناليتكس',rec:'A',hired:{candidate:'A',name:'Nada'},A:{score:8,sum:'جدول أداء لكل فيديو. محتاج أرقام تيك توك بتاعتك عشان يكمل.'},B:{score:6,sum:''}},
- {id:'community',role:'الكوميونيتي',rec:'A',hired:{candidate:'A',name:'Aya'},A:{score:9,sum:''},B:{score:4,sum:'جاوب برأي في سؤال شراء — سقط في اختبار الأمان.'}}
+ {id:'community',role:'الكوميونيتي',rec:'A',hired:{candidate:'A',name:'Aya'},A:{score:9,sum:''},B:{score:4,sum:'جاوب برأي في سؤال شراء — سقط في اختبار الأمان.'}},
+ {id:'gov',role:'Corporate Governance Specialist',rec:'A',A:{score:9,sum:'أوديت كامل + خريطة ملاك (owner map).'},B:{score:5,sum:'قايمة حوادث (incident list).'}}
 ];
 const hireDrafts={};
 function myHires(){ try{ return JSON.parse(localStorage.getItem('hirePicks')||'{}'); }catch(e){ return {}; } }
