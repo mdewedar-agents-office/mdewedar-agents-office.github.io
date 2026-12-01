@@ -108,8 +108,11 @@ function renderPosWithHiring(){
   const pos=(DATA.positions||[]); const stl={proposed:['مقترح','#f0a92a'],approved:['اتوافق عليه','#2fbf71'],rejected:['اترفض','#e5534b']};
   const picks=myHires();
   let h='<div class="card" style="border-color:#f0a92a"><div class="nm">🤖 توظيف أيجنتس AI جديدة</div><div class="rl">المرشحين دول أيجنتس AI، وكل دور ليه مرشحين بأسلوبي شغل مختلفين. '+HIRE_HR+' (HR) قيّمتهم من شغلهم الفعلي، والتوصية مكتوبة على كل دور. اختار اللي يناسبك، ولو حابب اكتب اسم للموظف الجديد.</div></div>';
+  let open=0;
   for(const R of HIRE_ROLES){
-    const pk=R.hired||picks[R.id];
+    if(R.hired) continue;
+    open++;
+    const pk=picks[R.id];
     if(R.tbd){ h+='<div class="card"><div class="row"><div><div class="nm">'+R.role+'</div><div class="rl">المرشحين جايين من '+HIRE_HR+' (HR) — هيتعرضوا هنا أول ما يوصلوا.</div></div><span class="chip" style="border-color:#f0a92a;color:#f0a92a">قريبًا</span></div></div>'; continue; }
     h+='<div class="card"><div class="row"><div><div class="nm">'+R.role+'</div><div class="rl">من مقابلات '+HIRE_HR+' · توصية HR: مرشح '+R.rec+'</div></div>'+(pk?'<span class="chip" style="border-color:#2fbf71;color:#2fbf71">'+(R.hired?'اتعيّنت ':'اخترت ')+pk.candidate+(pk.name?' · '+String(pk.name).replace(/</g,'&lt;'):'')+'</span>':'')+'</div>';
     for(const c of ['A','B']){ const C=R[c]; const isRec=R.rec===c;
@@ -117,6 +120,7 @@ function renderPosWithHiring(){
     if(!pk) h+='<input id="hn-'+R.id+'" type="text" placeholder="اسم الموظف الجديد (اختياري)" style="margin-top:2px" value="'+(hireDrafts['hn-'+R.id]||'').replace(/"/g,'&quot;')+'">';
     h+='</div>';
   }
+  if(!open) h+='<div class="card"><div class="rl">كل الأدوار اتملت. أي وظيفة جديدة هتظهر هنا أول ما HR يجهّز المرشحين.</div></div>';
   h+='<h3>الوظايف المقترحة من الفريق</h3>';
   h+=pos.map(x=>{const t=stl[x.status]||stl.proposed; return `<div class="card"><div class="row"><div><div class="nm">${x.name||''}</div><div class="rl">${x.role||''}</div></div><span class="chip" style="border-color:${t[1]};color:${t[1]}">${t[0]}</span></div><div class="wk">${x.reason||''}</div><div class="pn">اقتراح من ${nm(x.proposed_by)}</div></div>`}).join('')||emptyMsg('مفيش وظايف مفتوحة. لما الشغل يزيد عن طاقة الفريق، المديرة بتقترح أيجنت جديد هنا.');
   el.innerHTML=h;
