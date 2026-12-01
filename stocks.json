@@ -1,32 +1,50 @@
 {
- "updated": "2026-12-01T10:34:31+02:00",
+ "updated": "2026-12-01T10:00:16+02:00",
  "source": "EGX Trading Pro.xlsx",
  "dashboard": {
-  "closed": 52,
-  "win_rate": 0.6730769230769231,
-  "return_pct": 0.16193052621315776,
-  "open_trades": 4,
-  "attention": 3,
+  "closed": 51,
+  "win_rate": 0.6666666666666666,
+  "return_pct": 0.16045039425228572,
+  "open_trades": 5,
+  "attention": 4,
   "by_type": [
-   {
-    "name": "Weekly",
-    "trades": 28,
-    "win_pct": 0.7142857142857143,
-    "avg_r": 1.6481515839875505
-   },
    {
     "name": "Daily",
     "trades": 24,
     "win_pct": 0.625,
     "avg_r": 0.12031286645029889
+   },
+   {
+    "name": "Weekly",
+    "trades": 27,
+    "win_pct": 0.7037037037037037,
+    "avg_r": 1.6906426021252456
    }
   ],
   "by_exit": [
    {
+    "name": "Target reached",
+    "trades": 16,
+    "win_pct": 1,
+    "avg_r": 3.378783895568206
+   },
+   {
+    "name": "Stop hit",
+    "trades": 11,
+    "win_pct": 0,
+    "avg_r": -1.4958699280273897
+   },
+   {
+    "name": "Trailing stop",
+    "trades": 6,
+    "win_pct": 1,
+    "avg_r": 1.5955104948431085
+   },
+   {
     "name": "Time-based exit",
-    "trades": 8,
-    "win_pct": 0.75,
-    "avg_r": -0.07432569867205763
+    "trades": 7,
+    "win_pct": 0.7142857142857143,
+    "avg_r": -0.15649995480660644
    },
    {
     "name": "Emotional exit",
@@ -35,91 +53,109 @@
     "avg_r": 0.22284751327149044
    },
    {
-    "name": "Target reached",
-    "trades": 16,
-    "win_pct": 1.0,
-    "avg_r": 3.378783895568206
-   },
-   {
-    "name": "Stop hit",
-    "trades": 11,
-    "win_pct": 0.0,
-    "avg_r": -1.4958699280273897
-   },
-   {
-    "name": "Trailing stop",
-    "trades": 6,
-    "win_pct": 1.0,
-    "avg_r": 1.5955104948431085
+    "name": "Rule-based exit",
+    "trades": 0,
+    "win_pct": null,
+    "avg_r": null
    }
   ],
   "by_month": [
    {
-    "name": "2026-03",
+    "name": "2026-03-01",
     "trades": 3,
     "win_pct": 0.6666666666666666,
     "avg_r": 0.4939853509686412
    },
    {
-    "name": "2026-04",
+    "name": "2026-04-01",
     "trades": 31,
     "win_pct": 0.7096774193548387,
     "avg_r": 0.7021856093436564
    },
    {
-    "name": "2026-05",
+    "name": "2026-05-01",
     "trades": 6,
     "win_pct": 0.6666666666666666,
     "avg_r": 0.01310353334341501
    },
    {
-    "name": "2026-07",
+    "name": "2026-06-01",
+    "trades": 0,
+    "win_pct": null,
+    "avg_r": null
+   },
+   {
+    "name": "2026-07-01",
     "trades": 3,
     "win_pct": 0.3333333333333333,
     "avg_r": 5.586367241664223
    },
    {
-    "name": "2026-08",
+    "name": "2026-08-01",
     "trades": 5,
     "win_pct": 0.6,
     "avg_r": 0.012738365109375316
    },
    {
-    "name": "2026-09",
+    "name": "2026-09-01",
     "trades": 1,
-    "win_pct": 1.0,
+    "win_pct": 1,
     "avg_r": 7.567283950617288
    },
    {
-    "name": "2026-11",
-    "trades": 3,
-    "win_pct": 0.6666666666666666,
-    "avg_r": 0.43911483422733366
+    "name": "2026-10-01",
+    "trades": 0,
+    "win_pct": null,
+    "avg_r": null
+   },
+   {
+    "name": "2026-11-01",
+    "trades": 2,
+    "win_pct": 0.5,
+    "avg_r": 0.4082252042061084
+   },
+   {
+    "name": "2026-12-01",
+    "trades": 0,
+    "win_pct": null,
+    "avg_r": null
+   },
+   {
+    "name": "2027-01-01",
+    "trades": 0,
+    "win_pct": null,
+    "avg_r": null
+   },
+   {
+    "name": "2027-02-01",
+    "trades": 0,
+    "win_pct": null,
+    "avg_r": null
    }
   ],
   "by_stock": [
    {
     "name": "NIPH",
     "trades": 3,
-    "win_pct": 1.0,
+    "win_pct": 1,
     "avg_r": 7.5774514710239655
    },
    {
     "name": "GTWL",
     "trades": 3,
-    "win_pct": 1.0,
+    "win_pct": 1,
     "avg_r": 2.171148483880323
    },
    {
     "name": "KORA",
     "trades": 1,
-    "win_pct": 1.0,
+    "win_pct": 1,
     "avg_r": 7.567283950617288
    },
    {
     "name": "AMES",
     "trades": 1,
-    "win_pct": 1.0,
+    "win_pct": 1,
     "avg_r": 13.256763398316417
    },
    {
@@ -143,20 +179,8 @@
    {
     "name": "MILS",
     "trades": 1,
-    "win_pct": 1.0,
+    "win_pct": 1,
     "avg_r": 1.4300919913419938
-   },
-   {
-    "name": "ORHD",
-    "trades": 1,
-    "win_pct": 1.0,
-    "avg_r": 0.852898189669488
-   },
-   {
-    "name": "DTPP",
-    "trades": 1,
-    "win_pct": 1.0,
-    "avg_r": 0.7122564057615295
    },
    {
     "name": "COMI",
@@ -165,39 +189,57 @@
     "avg_r": 0.14284723297204888
    },
    {
-    "name": "SEIG",
+    "name": "ORAS",
+    "trades": 3,
+    "win_pct": 0.6666666666666666,
+    "avg_r": -0.15899871569261811
+   },
+   {
+    "name": "ORHD",
     "trades": 1,
-    "win_pct": 1.0,
-    "avg_r": 0.7427820440138104
+    "win_pct": 1,
+    "avg_r": 0.852898189669488
+   },
+   {
+    "name": "DTPP",
+    "trades": 1,
+    "win_pct": 1,
+    "avg_r": 0.7122564057615295
    },
    {
     "name": "PHDC",
     "trades": 2,
-    "win_pct": 1.0,
+    "win_pct": 1,
     "avg_r": 0.33847600604318195
    },
    {
     "name": "GOUR",
     "trades": 2,
-    "win_pct": 1.0,
+    "win_pct": 1,
     "avg_r": 0.366805899439425
+   },
+   {
+    "name": "SEIG",
+    "trades": 1,
+    "win_pct": 1,
+    "avg_r": 0.7427820440138104
    },
    {
     "name": "EPPK",
     "trades": 1,
-    "win_pct": 1.0,
+    "win_pct": 1,
     "avg_r": 0.09279959718026153
    },
    {
     "name": "SCEM",
     "trades": 1,
-    "win_pct": 0.0,
+    "win_pct": 0,
     "avg_r": -0.022073578595316175
    },
    {
     "name": "FERC",
     "trades": 1,
-    "win_pct": 0.0,
+    "win_pct": 0,
     "avg_r": -0.07932274150527635
    },
    {
@@ -207,22 +249,16 @@
     "avg_r": -0.34055710558268476
    },
    {
-    "name": "ORAS",
-    "trades": 4,
-    "win_pct": 0.75,
-    "avg_r": 0.005974486797982459
-   },
-   {
-    "name": "EFIH",
-    "trades": 1,
-    "win_pct": 0.0,
-    "avg_r": -0.3502898550724611
-   },
-   {
     "name": "OCPH",
     "trades": 2,
     "win_pct": 0.5,
     "avg_r": -0.16034283119529238
+   },
+   {
+    "name": "EFIH",
+    "trades": 1,
+    "win_pct": 0,
+    "avg_r": -0.3502898550724611
    },
    {
     "name": "CAED",
@@ -231,27 +267,27 @@
     "avg_r": -0.5600750755010317
    },
    {
-    "name": "AFMC",
-    "trades": 1,
-    "win_pct": 0.0,
-    "avg_r": -1.9922783845567662
-   },
-   {
     "name": "EGTS",
     "trades": 2,
     "win_pct": 0.5,
     "avg_r": -0.5148121478096924
    },
    {
+    "name": "AFMC",
+    "trades": 1,
+    "win_pct": 0,
+    "avg_r": -1.9922783845567662
+   },
+   {
     "name": "SCTS",
     "trades": 2,
-    "win_pct": 0.0,
+    "win_pct": 0,
     "avg_r": -2.264954609636626
    },
    {
     "name": "ISPH",
     "trades": 1,
-    "win_pct": 0.0,
+    "win_pct": 0,
     "avg_r": -4.715876110028155
    }
   ]
@@ -270,7 +306,7 @@
    "risk_pct": 0.007971091663716663,
    "r_now": -4.298904704180516,
    "alerts": "AT/BELOW STOP TIME STOP",
-   "pct_equity": 0.26536458807417984,
+   "pct_equity": 0.2657030554572215,
    "sector": "Real Estate",
    "suggested_stop": 7.5058017999999995,
    "flag": "OVERSIZED STOP HIT"
@@ -288,7 +324,7 @@
    "risk_pct": 0.010098754497322428,
    "r_now": -1.4650283553875185,
    "alerts": "AT/BELOW STOP TIME STOP",
-   "pct_equity": 0.33619633800506393,
+   "pct_equity": 0.3366251499107465,
    "sector": "Education",
    "suggested_stop": 20.525199999999998,
    "flag": "OVERSIZED STOP HIT"
@@ -306,7 +342,7 @@
    "risk_pct": 0.005182821350864722,
    "r_now": -2.6225986391476335,
    "alerts": "AT/BELOW STOP TIME STOP",
-   "pct_equity": 0.17254063945778403,
+   "pct_equity": 0.17276071169549076,
    "sector": "Fertilizers & Chemicals",
    "suggested_stop": 75.8041129,
    "flag": "STOP HIT"
@@ -324,9 +360,27 @@
    "risk_pct": 0.004182629262442684,
    "r_now": 0.7498295841854121,
    "alerts": "TIME STOP",
-   "pct_equity": 0.13924337319407926,
+   "pct_equity": 0.13942097541475582,
    "sector": "Fintech & Tech",
    "suggested_stop": 17.099999999999998,
+   "flag": null
+  },
+  {
+   "n": 5,
+   "stock": "ORAS",
+   "type": "Weekly",
+   "entry_date": "2026-11-26",
+   "days_open": 5,
+   "entry": 770.314,
+   "stop": 747.20458,
+   "target": 831.93912,
+   "current": 785,
+   "risk_pct": 0.0025464077355298828,
+   "r_now": 0.6354984244520215,
+   "alerts": null,
+   "pct_equity": 0.08488025785099608,
+   "sector": "Industrial & Construction",
+   "suggested_stop": 747.20458,
    "flag": null
   }
  ],
@@ -1503,29 +1557,6 @@
    "current": null,
    "exit_reason": "Stop hit",
    "risk_pct": 0.0026167029145037126
-  },
-  {
-   "n": 56,
-   "entry_date": "2026-11-26",
-   "exit_date": "2026-12-01",
-   "type": "Weekly",
-   "stock": "ORAS",
-   "setup": null,
-   "entry": 770.314,
-   "stop": 747.20458,
-   "target": 831.93912,
-   "exit_price": 785.0,
-   "exit_reason": "Time-based exit",
-   "status": "Closed",
-   "days": 5,
-   "rr": null,
-   "ret": 0.015026822828093525,
-   "r": 0.5008940942697842,
-   "win": 1,
-   "alerts": null,
-   "notes": null,
-   "current": null,
-   "risk_pct": 0.0025464077355298828
   }
  ],
  "watchlist": [
@@ -1593,78 +1624,78 @@
  "sectors": [
   {
    "sector": "Banks",
-   "pct": 0.0,
+   "pct": 0,
    "n": 0
   },
   {
    "sector": "Real Estate",
-   "pct": 0.26536458807417984,
+   "pct": 0.2657030554572215,
    "n": 1
   },
   {
    "sector": "Fertilizers & Chemicals",
-   "pct": 0.17254063945778403,
+   "pct": 0.17276071169549076,
    "n": 1
   },
   {
    "sector": "Fintech & Tech",
-   "pct": 0.13924337319407926,
+   "pct": 0.13942097541475582,
    "n": 1
   },
   {
    "sector": "Healthcare",
-   "pct": 0.0,
+   "pct": 0,
    "n": 0
   },
   {
    "sector": "Food & Beverage",
-   "pct": 0.0,
+   "pct": 0,
    "n": 0
   },
   {
    "sector": "Industrial & Construction",
-   "pct": 0.0,
-   "n": 0
+   "pct": 0.08488025785099608,
+   "n": 1
   },
   {
    "sector": "Telecom",
-   "pct": 0.0,
+   "pct": 0,
    "n": 0
   },
   {
    "sector": "Energy & Oil",
-   "pct": 0.0,
+   "pct": 0,
    "n": 0
   },
   {
    "sector": "Financial Services",
-   "pct": 0.0,
+   "pct": 0,
    "n": 0
   },
   {
    "sector": "Education",
-   "pct": 0.33619633800506393,
+   "pct": 0.3366251499107465,
    "n": 1
   },
   {
    "sector": "Tourism & Transport",
-   "pct": 0.0,
+   "pct": 0,
    "n": 0
   },
   {
    "sector": "Other",
-   "pct": 0.0,
+   "pct": 0,
    "n": 0
   },
   {
    "sector": "Unassigned",
-   "pct": 0.0,
+   "pct": 0,
    "n": 0
   },
   {
    "sector": "Total",
-   "pct": 0.9133449387311071,
-   "n": 4
+   "pct": 0.9993901503292106,
+   "n": 5
   }
  ],
  "settings": {
@@ -1727,6 +1758,10 @@
   },
   {
    "ticker": "FWRY",
+   "status": "held"
+  },
+  {
+   "ticker": "ORAS",
    "status": "held"
   }
  ],
