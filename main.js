@@ -442,3 +442,5 @@ function loop(){ const dt=Math.min(clock.getDelta(),.05); controls.update(); upd
   setTimeout(()=>{ const l=document.getElementById('load'); l.style.opacity=0; setTimeout(()=>l.remove(),600); },900);
   window.__ready=true;
 })();
+
+;(()=>{const b=document.getElementById('refresh'); if(!b) return; b.addEventListener('click',async()=>{ const t=b.textContent; b.textContent='...'; b.disabled=true; try{ await loadData(); applyState(false); b.textContent='✓ اتحدّث'; }catch(e){ b.textContent='فشل التحديث'; } setTimeout(()=>{b.textContent=t; b.disabled=false;},1500); }); })();
