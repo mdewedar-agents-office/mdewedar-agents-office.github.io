@@ -270,19 +270,19 @@ const nameplate=box(office,.34,.07,.03,GOLD,-3.05,.8,2.35,.01);
 { const gm=new THREE.MeshPhysicalMaterial({color:'#b8e2ff',transparent:true,opacity:.28,roughness:.05,metalness:0,side:THREE.DoubleSide});
   const mr=new THREE.Group(); office.add(mr);
   const glass=(w,h,x,y,z,ry=0)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.04),gm); m.position.set(x,y,z); m.rotation.y=ry; mr.add(m); };
-  glass(2.2,1.6,4.6,.9,.5); glass(2.3,1.6,3.5,.9,1.65,Math.PI/2);
-  for(const [x,z] of [[3.5,.5],[3.5,2.8],[5.7,.5]]) box(mr,.07,1.7,.07,NAVY,x,.85,z,.02);
-  box(mr,2.3,.06,.07,NAVY,4.6,1.72,.5,.02); box(mr,.07,.06,2.3,NAVY,3.5,1.72,1.65,.02);
+  glass(3.2,1.6,4.4,.9,.5); glass(2.6,1.6,2.8,.9,1.8,Math.PI/2);
+  for(const [x,z] of [[2.8,.5],[2.8,3.1],[6.0,.5]]) box(mr,.07,1.7,.07,NAVY,x,.85,z,.02);
+  box(mr,3.2,.06,.07,NAVY,4.4,1.72,.5,.02); box(mr,.07,.06,2.6,NAVY,2.8,1.72,1.8,.02);
   // table
-  cyl(office,.9,.9,.07,'#f6f1e7',4.6,.74,1.65,40); cyl(office,.09,.12,.7,'#c8bda8',4.6,.37,1.65,12); cyl(office,.4,.45,.04,'#c8bda8',4.6,.03,1.65,24);
-  box(office,.4,.01,.3,'#ffffff',4.35,.785,1.55,0).rotation.y=.3; cyl(office,.06,.05,.09,'#ef6fa8',4.85,.83,1.85,12);
+  cyl(office,1.05,1.05,.07,'#f6f1e7',4.4,.74,1.8,40); cyl(office,.09,.12,.7,'#c8bda8',4.4,.37,1.8,12); cyl(office,.45,.5,.04,'#c8bda8',4.4,.03,1.8,24);
+  box(office,.4,.01,.3,'#ffffff',4.15,.785,1.7,0).rotation.y=.3; cyl(office,.06,.05,.09,'#ef6fa8',4.65,.83,1.95,12);
   // meeting chairs seats
 }
-const TABLE=[4.6,1.65], SEATR=1.0;
-const seatPos=i=>{ const a=Math.PI*.5 + i*(Math.PI*2/5) + .4; return {x:TABLE[0]+Math.cos(a)*SEATR, z:TABLE[1]+Math.sin(a)*SEATR, ry:Math.atan2(-Math.cos(a),-Math.sin(a))}; };
-for(let i=0;i<5;i++){ const s=seatPos(i); const c=chair(office,s.x,s.z,s.ry+Math.PI); }
+const TABLE=[4.4,1.8], SEATR=1.25;
+const seatPos=i=>{ const a=Math.PI*.5 + i*(Math.PI*2/6) + .4; return {x:TABLE[0]+Math.cos(a)*SEATR, z:TABLE[1]+Math.sin(a)*SEATR, ry:Math.atan2(-Math.cos(a),-Math.sin(a))}; };
+for(let i=0;i<6;i++){ const s=seatPos(i); const c=chair(office,s.x,s.z,s.ry+Math.PI); }
 // TV in meeting room
-box(office,1.3,.75,.05,'#1d2433',4.6,1.45,.62,.02); box(office,1.2,.65,.02,mat('#2e5fa8',{emissive:'#3b82f6',emissiveIntensity:.3}),4.6,1.45,.65,.01); 
+box(office,1.3,.75,.05,'#1d2433',4.4,1.45,.62,.02); box(office,1.2,.65,.02,mat('#2e5fa8',{emissive:'#3b82f6',emissiveIntensity:.3}),4.4,1.45,.65,.01); 
 // common areas: lounge, kitchen, reception
 function sofa(x,z,ry,c1,c2){ const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=ry; office.add(g);
   box(g,1.9,.32,.8,c1,0,.26,0,.1); box(g,1.9,.55,.2,c2,0,.6,-.32,.1); box(g,.2,.5,.8,c2,-.95,.4,0,.08); box(g,.2,.5,.8,c2,.95,.4,0,.08);
@@ -310,7 +310,7 @@ chair(office,6.9,4.3,Math.PI); chair(office,6.3,2.35,0); chair(office,7.5,2.35,0
 plant(8.2,2.5,.9);
 // whiteboard on left wall with real board titles
 let wbTex; const wbCanvas=document.createElement('canvas'); wbCanvas.width=512; wbCanvas.height=320; wbTex=new THREE.CanvasTexture(wbCanvas); wbTex.colorSpace=THREE.SRGBColorSpace; wbTex.anisotropy=4;
-{ const g=new THREE.Group(); g.position.set(5.64,1.5,1.65); g.rotation.y=-Math.PI/2; office.add(g);
+{ const g=new THREE.Group(); g.position.set(5.9,1.5,1.8); g.rotation.y=-Math.PI/2; office.add(g);
   box(g,1.9,1.2,.06,'#c9d2e2',0,0,0,.03); const p=new THREE.Mesh(new THREE.PlaneGeometry(1.8,1.1),new THREE.MeshStandardMaterial({map:wbTex,roughness:.5})); p.position.z=.04; g.add(p); box(g,1.2,.04,.08,'#c9d2e2',0,-.64,.06,.01); box(g,.07,.95,.07,NAVY,-.8,-1.08,0,.01); box(g,.07,.95,.07,NAVY,.8,-1.08,0,.01); }
 function drawBoard(){ const c=wbCanvas.getContext('2d'); c.fillStyle='#ffffff'; c.fillRect(0,0,512,320); c.fillStyle='#16295a'; c.font='bold 30px sans-serif'; c.direction='rtl'; c.textAlign='right'; c.fillText('خطة الفيديوهات',492,44);
   const cols={written:'#cfe0ff',filmed:'#ffe9a8',published:'#bdf1d6'}; const items=(DATA.board||[]).slice(0,5);
