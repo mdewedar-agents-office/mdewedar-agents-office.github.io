@@ -56,7 +56,7 @@ function renderTop(){
   const decs=Object.assign({},...(DATA.decisions||[]).map(d=>({[d.id]:d})), myDec());
   let sp='';
   for(const x of pend){
-    if(x.type==='video'){ const d=decs[x.id]; const pv=x.video?`<video class="rv" src="${x.video}" controls playsinline webkit-playsinline preload="metadata"${x.poster?` poster="${x.poster}"`:''}></video>`:(x.preview?`<a class="go" href="${x.preview}" target="_blank" rel="noopener" style="margin:8px 0 0">شاهد الفيديو</a>`:'<div class="pn">الفيديو لسه ما اترفعش للمعاينة</div>');
+    if(x.type==='video'){ let d=decs[x.id]; if(d){ const st=x.ts?Date.parse(x.ts):0; const stale=d.vts?(d.vts!==x.ts):(d.local||!d.ts||(st&&Date.parse(d.ts)<st)); if(stale) d=null; } const pv=x.video?`<video class="rv" src="${x.video}" controls playsinline webkit-playsinline preload="metadata"${x.poster?` poster="${x.poster}"`:''}></video>`:(x.preview?`<a class="go" href="${x.preview}" target="_blank" rel="noopener" style="margin:8px 0 0">شاهد الفيديو</a>`:'<div class="pn">الفيديو لسه ما اترفعش للمعاينة</div>');
       let act; if(d&&d.decision){ act=`<div class="ans">${d.decision==='approve'?'✅ وافقت. الفيديو في طريقه ليك على واتساب':'✏️ رفضت وطلبت تعديل: '+(d.comment||'').replace(/</g,'&lt;')}</div>`; }
       else act=`<textarea data-c="${x.id}" rows="2" placeholder="تعليق أو التعديل المطلوب (لو هترفض)">${(DRAFT[x.id]||'').replace(/</g,'&lt;')}</textarea><div class="bt"><button class="go ok" data-d="approve" data-id="${x.id}">موافق</button><button class="go no" data-d="reject" data-id="${x.id}">ارفض وعدّل</button></div><div class="pn" id="dm-${x.id}"></div>`;
       sp+=`<div class="card vid"><div class="nm">🎬 ${x.title||''}</div><div class="rl">${x.detail||''}</div>${pv}<div class="pn">من ${nm(x.from)} · مراجعة فيديو</div>${act}</div>`; }
@@ -83,7 +83,7 @@ function myDec(){ try{return JSON.parse(localStorage.getItem('officeDec')||'{}')
 async function sendDecision(id,decision,comment){
   let pin=localStorage.getItem('officePin'); if(pin===null){ pin=prompt('رمز الأمان (لو اتفقت عليه). سيبه فاضي لو مفيش')||''; localStorage.setItem('officePin',pin); }
   const r=await fetch(ASK_URL,{method:'POST',headers:{Title:'office-decision'},body:JSON.stringify({type:'decision',id,decision,comment,pin,ts:new Date().toISOString()})}); if(!r.ok) throw 0;
-  const a=myDec(); a[id]={id,decision,comment}; localStorage.setItem('officeDec',JSON.stringify(a)); }
+  const a=myDec(); const it=((DATA&&DATA.pending)||[]).find(p=>p.id===id); a[id]={id,decision,comment,vts:it?it.ts:null,ts:new Date().toISOString(),local:!it}; localStorage.setItem('officeDec',JSON.stringify(a)); }
 document.addEventListener('input',e=>{ const c=e.target.dataset&&e.target.dataset.c; if(c) DRAFT[c]=e.target.value; });
 document.addEventListener('click',async e=>{ const b=e.target.closest&&e.target.closest('button[data-d]'); if(!b) return; const id=b.dataset.id, dec=b.dataset.d; const ta=document.querySelector(`textarea[data-c="${id}"]`); const comment=(ta&&ta.value.trim())||''; const msg=document.getElementById('dm-'+id);
   if(dec==='reject'&&!comment){ msg.textContent='اكتب التعديل المطلوب الأول'; return; }
