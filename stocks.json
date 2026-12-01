@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T14:17:29+02:00",
+ "updated": "2026-12-01T14:23:27+02:00",
  "source": "EGX Trading Pro.xlsx",
  "dashboard": {
   "closed": 51,
@@ -1596,7 +1596,10 @@
    "status": "OK",
    "date_added": null,
    "entered": null,
-   "notes": null
+   "notes": null,
+   "current": 86,
+   "current_date": "2026-11-30",
+   "change_pct": 6.17
   },
   {
    "priority": 2,
@@ -1611,7 +1614,10 @@
    "status": "NOT ENOUGH CASH",
    "date_added": null,
    "entered": null,
-   "notes": null
+   "notes": null,
+   "current": 120.84,
+   "current_date": "2026-11-30",
+   "change_pct": -0.13
   },
   {
    "priority": null,
@@ -1626,7 +1632,10 @@
    "status": "NOT ENOUGH CASH",
    "date_added": null,
    "entered": null,
-   "notes": null
+   "notes": null,
+   "current": 388.11,
+   "current_date": "2026-11-30",
+   "change_pct": 1.33
   }
  ],
  "sectors": [
