@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T10:00:16+02:00",
+ "updated": "2026-12-01T14:17:29+02:00",
  "source": "EGX Trading Pro.xlsx",
  "dashboard": {
   "closed": 51,
   "win_rate": 0.6666666666666666,
   "return_pct": 0.16045039425228572,
   "open_trades": 5,
-  "attention": 4,
+  "attention": 3,
   "by_type": [
    {
     "name": "Daily",
@@ -298,7 +298,7 @@
    "stock": "MASR",
    "type": "Weekly",
    "entry_date": "2026-07-14",
-   "days_open": 140,
+   "days_open": 139,
    "entry": 7.73794,
    "stop": 7.5058017999999995,
    "target": 8.6616,
@@ -309,14 +309,15 @@
    "pct_equity": 0.2657030554572215,
    "sector": "Real Estate",
    "suggested_stop": 7.5058017999999995,
-   "flag": "OVERSIZED STOP HIT"
+   "flag": "OVERSIZED STOP HIT",
+   "price_date": "2026-11-30"
   },
   {
    "n": 2,
    "stock": "TALM",
    "type": "Weekly",
    "entry_date": "2026-09-15",
-   "days_open": 77,
+   "days_open": 76,
    "entry": 21.16,
    "stop": 20.525199999999998,
    "target": 22.8528,
@@ -327,14 +328,15 @@
    "pct_equity": 0.3366251499107465,
    "sector": "Education",
    "suggested_stop": 20.525199999999998,
-   "flag": "OVERSIZED STOP HIT"
+   "flag": "OVERSIZED STOP HIT",
+   "price_date": "2026-11-30"
   },
   {
    "n": 3,
    "stock": "ABUK",
    "type": "Weekly",
    "entry_date": "2026-11-15",
-   "days_open": 16,
+   "days_open": 15,
    "entry": 78.14857,
    "stop": 75.8041129,
    "target": 84.9528,
@@ -345,32 +347,34 @@
    "pct_equity": 0.17276071169549076,
    "sector": "Fertilizers & Chemicals",
    "suggested_stop": 75.8041129,
-   "flag": "STOP HIT"
+   "flag": "STOP HIT",
+   "price_date": "2026-11-30"
   },
   {
    "n": 4,
    "stock": "FWRY",
    "type": "Weekly",
    "entry_date": "2026-11-16",
-   "days_open": 15,
+   "days_open": 14,
    "entry": 17.604,
    "stop": 17.075879999999998,
    "target": 19.01232,
    "current": 18,
    "risk_pct": 0.004182629262442684,
    "r_now": 0.7498295841854121,
-   "alerts": "TIME STOP",
+   "alerts": null,
    "pct_equity": 0.13942097541475582,
    "sector": "Fintech & Tech",
    "suggested_stop": 17.099999999999998,
-   "flag": null
+   "flag": null,
+   "price_date": "2026-11-30"
   },
   {
    "n": 5,
    "stock": "ORAS",
    "type": "Weekly",
    "entry_date": "2026-11-26",
-   "days_open": 5,
+   "days_open": 4,
    "entry": 770.314,
    "stop": 747.20458,
    "target": 831.93912,
@@ -381,7 +385,8 @@
    "pct_equity": 0.08488025785099608,
    "sector": "Industrial & Construction",
    "suggested_stop": 747.20458,
-   "flag": null
+   "flag": null,
+   "price_date": "2026-11-30"
   }
  ],
  "history": [
@@ -1573,7 +1578,10 @@
    "status": "ALREADY HOLDING",
    "date_added": "2026-11-19",
    "entered": null,
-   "notes": "EXAMPLE - overwrite with your own trade idea"
+   "notes": "EXAMPLE - overwrite with your own trade idea",
+   "current": 785,
+   "current_date": "2026-11-30",
+   "change_pct": 0.64
   },
   {
    "priority": 3,
@@ -1624,7 +1632,7 @@
  "sectors": [
   {
    "sector": "Banks",
-   "pct": 0,
+   "pct": 0.0,
    "n": 0
   },
   {
@@ -1644,12 +1652,12 @@
   },
   {
    "sector": "Healthcare",
-   "pct": 0,
+   "pct": 0.0,
    "n": 0
   },
   {
    "sector": "Food & Beverage",
-   "pct": 0,
+   "pct": 0.0,
    "n": 0
   },
   {
@@ -1659,17 +1667,17 @@
   },
   {
    "sector": "Telecom",
-   "pct": 0,
+   "pct": 0.0,
    "n": 0
   },
   {
    "sector": "Energy & Oil",
-   "pct": 0,
+   "pct": 0.0,
    "n": 0
   },
   {
    "sector": "Financial Services",
-   "pct": 0,
+   "pct": 0.0,
    "n": 0
   },
   {
@@ -1679,22 +1687,22 @@
   },
   {
    "sector": "Tourism & Transport",
-   "pct": 0,
+   "pct": 0.0,
    "n": 0
   },
   {
    "sector": "Other",
-   "pct": 0,
+   "pct": 0.0,
    "n": 0
   },
   {
    "sector": "Unassigned",
-   "pct": 0,
+   "pct": 0.0,
    "n": 0
   },
   {
    "sector": "Total",
-   "pct": 0.9993901503292106,
+   "pct": 0.9993901503292107,
    "n": 5
   }
  ],
@@ -1765,5 +1773,7 @@
    "status": "held"
   }
  ],
+ "prices_date": "2026-11-30",
+ "prices_source": "TradingView scanner EGX daily close (same as report)",
  "privacy": "money-masked"
 }
