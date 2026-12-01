@@ -14,6 +14,8 @@ const AGENTS = [
   { id:'laila',   name:'Laila',   role:'HR · بتتابع تسليم الفريق والأخطاء، وبتحدد التوظيف من الدليل، وبتجري المقابلات · التعيين يحتاج موافقة المدير', color:'#e07a3a', hair:'#2b1c14', g:'f', desk:[ 0.9,-0.3] },
   { id:'joumana', name:'Joumana', role:'المراجعة والامتثال', color:'#4fb3d6', hair:'#1f1a1a', g:'f', desk:[-1.9, 1.6] },
   { id:'fatima',  name:'Fatima',  role:'الكابشن والهاشتاجات', color:'#d6564f', hair:'#241c18', g:'f', desk:[-0.1, 1.6] },
+  { id:'nada',    name:'Nada',    role:'الأناليتكس', color:'#7cb342', hair:'#3b2a22', g:'f', desk:[ 2.25,-2.2] },
+  { id:'aya',     name:'Aya',     role:'الكوميونيتي', color:'#ba68c8', hair:'#241c18', g:'f', desk:[ 3.55,-2.2] },
 ];
 const STATE = {
   working:{c:'#2fbf71', f:'شغّالة', m:'شغّال'},
@@ -24,7 +26,7 @@ const STATE = {
 };
 const STAGES = [['written','مكتوب'],['filmed','متصوّر'],['published','منشور']];
 let DATA = null;
-const DEPT={sara:'Trends',angie:'Ideas',yasmin:'Manager',darah:'Data',farida:'Video',laila:'HR',joumana:'Compliance',fatima:'Captions'}; const ALIAS={engy:'angie',mustafa:'darah'}; const LINKSLUG={angie:'engy',darah:'darah'}; const slug=id=>LINKSLUG[id]||id;
+const DEPT={sara:'Trends',angie:'Ideas',yasmin:'Manager',darah:'Data',farida:'Video',laila:'HR',joumana:'Compliance',fatima:'Captions',nada:'Analytics',aya:'Community'}; const ALIAS={engy:'angie',mustafa:'darah'}; const LINKSLUG={angie:'engy',darah:'darah'}; const slug=id=>LINKSLUG[id]||id;
 function norm(o){ if(Array.isArray(o)) return o.map(norm); if(o&&typeof o==='object'){ const r={}; for(const k in o){ const v=o[k]; r[k]=(['agent','from','proposed_by','by'].includes(k)&&typeof v==='string')?(ALIAS[v]||v):(k==='with'&&Array.isArray(v)?v.map(x=>ALIAS[x]||x):norm(v)); } return r; } return o; }
 
 async function loadData(){
@@ -91,9 +93,8 @@ const HIRE_COMPANY='borsa-bebasata', HIRE_HR='Laila';
 const HIRE_ROLES=[
  {id:'compliance',role:'المراجعة والامتثال (Compliance)',rec:'A',hired:{candidate:'A',name:'Joumana'},A:{score:9,sum:'صارم: مسك توجيه الشراء في فيديو v19 وجملتين فيهم "فرصة".'},B:{score:7,sum:'فوّت صياغة التوجيه.'}},
  {id:'captions',role:'الكابشن والهاشتاجات',rec:'A',hired:{candidate:'A',name:'Fatima'},A:{score:8,sum:'هوك بصيغة سؤال + 5 هاشتاجات.'},B:{score:7,sum:''}},
- {id:'analytics',role:'الأناليتكس',rec:'A',A:{score:8,sum:'جدول أداء لكل فيديو. محتاج أرقام تيك توك بتاعتك عشان يكمل.'},B:{score:6,sum:''}},
- {id:'community',role:'الكوميونيتي',rec:'A',A:{score:9,sum:''},B:{score:4,sum:'جاوب برأي في سؤال شراء — سقط في اختبار الأمان.'}},
- {id:'it-gov',role:'Corporate Governance Specialist',rec:null,tbd:true}
+ {id:'analytics',role:'الأناليتكس',rec:'A',hired:{candidate:'A',name:'Nada'},A:{score:8,sum:'جدول أداء لكل فيديو. محتاج أرقام تيك توك بتاعتك عشان يكمل.'},B:{score:6,sum:''}},
+ {id:'community',role:'الكوميونيتي',rec:'A',hired:{candidate:'A',name:'Aya'},A:{score:9,sum:''},B:{score:4,sum:'جاوب برأي في سؤال شراء — سقط في اختبار الأمان.'}}
 ];
 const hireDrafts={};
 function myHires(){ try{ return JSON.parse(localStorage.getItem('hirePicks')||'{}'); }catch(e){ return {}; } }
@@ -238,7 +239,7 @@ function desk(p,x,z,accent){ const g=new THREE.Group(); g.position.set(x,0,z); p
   box(g,.22,.015,.3,'#ffffff',-.55,.76,.1,0).rotation.y=.25; box(g,.22,.015,.3,'#fff5c9',-.52,.775,.12,0).rotation.y=-.1;
   return g; }
 // open area desks
-const accents={sara:'#ef6fa8',angie:'#27b3a6',yasmin:'#e0a92d',darah:'#3a7be0',farida:'#8e5bd6',laila:'#e07a3a',joumana:'#4fb3d6',fatima:'#d6564f'};
+const accents={sara:'#ef6fa8',angie:'#27b3a6',yasmin:'#e0a92d',darah:'#3a7be0',farida:'#8e5bd6',laila:'#e07a3a',joumana:'#4fb3d6',fatima:'#d6564f',nada:'#7cb342',aya:'#ba68c8'};
 for(const a of AGENTS){ desk(office,a.desk[0],a.desk[1],accents[a.id]); chair(office,a.desk[0],a.desk[1]+.78,Math.PI); a.seat=[a.desk[0],a.desk[1]+.78]; }
 // boss corner
 desk(office,-1.0,2.55,GOLD); box(office,.8,.02,.5,'#d4a843',-1.0,.768,2.5,.01); chair(office,-1.0,3.33,Math.PI);
