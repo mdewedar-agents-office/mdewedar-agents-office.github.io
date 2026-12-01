@@ -2,7 +2,7 @@
  "meta": {
   "status": "الفريق شغّال على فيديوهات الأسبوع",
   "sample": false,
-  "updated": "2026-12-01T22:41:06+02:00",
+  "updated": "2026-12-01T22:44:39+02:00",
   "note": "كل تسجيل في السجل بيمثل شغل حقيقي بس."
  },
  "events": [
@@ -424,44 +424,7 @@
    "ts": "2026-11-30T18:45:00+02:00"
   }
  ],
- "pending": [
-  {
-   "id": "c14n",
-   "type": "video",
-   "title": "EGX100: إيه هو وإزاي تعرف الشركات اللي فيه",
-   "detail": "مدة 40 ثانية. نفس صوت الفيديوهات الأولى. من موقع البورصة المصرية. تعليمي مش توصية",
-   "from": "farida",
-   "video": "videos/c14n.mp4",
-   "poster": "videos/c14n_poster.jpg",
-   "duration": 40.26,
-   "ts": "2026-12-01T22:40:00+02:00",
-   "status": "waiting"
-  },
-  {
-   "id": "c15nv",
-   "type": "video",
-   "title": "مؤشر الشريعة EGX33: إيه هو وإزاي بيتحدد",
-   "detail": "مدة 44 ثانية. نفس صوت الفيديوهات الأولى. من موقع البورصة المصرية، ضوابط وقت الإطلاق 2024. تعليمي مش توصية",
-   "from": "farida",
-   "video": "videos/c15nv.mp4",
-   "poster": "videos/c15nv_poster.jpg",
-   "duration": 43.58,
-   "ts": "2026-12-01T22:41:00+02:00",
-   "status": "waiting"
-  },
-  {
-   "id": "v13r",
-   "type": "video",
-   "title": "التحليل الفني فيديو ١٣: خطة التداول قبل الصفقة",
-   "detail": "مدة 37 ثانية. نفس صوت الفيديوهات الأولى. رسم توضيحي، تعليمي مش توصية",
-   "from": "farida",
-   "video": "videos/v13r.mp4",
-   "poster": "videos/v13r_poster.jpg",
-   "duration": 36.66,
-   "ts": "2026-12-01T22:42:00+02:00",
-   "status": "waiting"
-  }
- ],
+ "pending": [],
  "positions": [],
  "meetings": [],
  "ideas": [
