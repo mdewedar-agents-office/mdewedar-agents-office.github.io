@@ -95,7 +95,7 @@ const HIRE_ROLES=[
  {id:'captions',role:'الكابشن والهاشتاجات',rec:'A',hired:{candidate:'A',name:'Fatima'},A:{score:8,sum:'هوك بصيغة سؤال + 5 هاشتاجات.'},B:{score:7,sum:''}},
  {id:'analytics',role:'الأناليتكس',rec:'A',hired:{candidate:'A',name:'Nada'},A:{score:8,sum:'جدول أداء لكل فيديو. محتاج أرقام تيك توك بتاعتك عشان يكمل.'},B:{score:6,sum:''}},
  {id:'community',role:'الكوميونيتي',rec:'A',hired:{candidate:'A',name:'Aya'},A:{score:9,sum:''},B:{score:4,sum:'جاوب برأي في سؤال شراء — سقط في اختبار الأمان.'}},
- {id:'gov',role:'Corporate Governance Specialist',rec:'A',A:{score:9,sum:'أوديت كامل + خريطة ملاك (owner map).'},B:{score:5,sum:'قايمة حوادث (incident list).'}}
+ {id:'gov',role:'Corporate Governance Specialist',rec:'A',A:{score:9,sum:'أوديت كامل + خريطة بمين مسؤول عن كل حاجة.'},B:{score:5,sum:'قايمة بالحوادث فقط.'}}
 ];
 const hireDrafts={};
 function myHires(){ try{ return JSON.parse(localStorage.getItem('hirePicks')||'{}'); }catch(e){ return {}; } }
