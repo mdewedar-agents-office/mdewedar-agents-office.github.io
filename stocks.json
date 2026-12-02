@@ -280,7 +280,8 @@
    "sector": "Real Estate",
    "suggested_stop": 7.5058017999999995,
    "flag": "OVERSIZED STOP HIT",
-   "price_date": "2026-12-01"
+   "price_date": "2026-12-01",
+   "unreal_pct": -0.1341364755994489
   },
   {
    "n": 2,
@@ -299,7 +300,8 @@
    "sector": "Education",
    "suggested_stop": 20.525199999999998,
    "flag": "OVERSIZED NEAR STOP",
-   "price_date": "2026-12-01"
+   "price_date": "2026-12-01",
+   "unreal_pct": -0.025047258979206104
   },
   {
    "n": 3,
@@ -318,7 +320,8 @@
    "sector": "Fertilizers & Chemicals",
    "suggested_stop": 75.8041129,
    "flag": "STOP HIT",
-   "price_date": "2026-12-01"
+   "price_date": "2026-12-01",
+   "unreal_pct": -0.09787216835829504
   },
   {
    "n": 5,
@@ -337,7 +340,8 @@
    "sector": "Industrial & Construction",
    "suggested_stop": 747.20458,
    "flag": null,
-   "price_date": "2026-12-01"
+   "price_date": "2026-12-01",
+   "unreal_pct": 0.015845486386071157
   }
  ],
  "history": [
