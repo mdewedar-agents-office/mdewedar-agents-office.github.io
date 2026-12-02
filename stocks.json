@@ -1640,9 +1640,9 @@
  ],
  "sectors": [
   {
-   "sector": "Banks",
-   "pct": 0.0,
-   "n": 0
+   "sector": "Education",
+   "pct": 0.3366251499107465,
+   "n": 1
   },
   {
    "sector": "Real Estate",
@@ -1660,59 +1660,19 @@
    "n": 1
   },
   {
-   "sector": "Healthcare",
-   "pct": 0.0,
-   "n": 0
-  },
-  {
-   "sector": "Food & Beverage",
-   "pct": 0.0,
-   "n": 0
-  },
-  {
    "sector": "Industrial & Construction",
    "pct": 0.08488025785099608,
    "n": 1
   },
   {
-   "sector": "Telecom",
-   "pct": 0.0,
-   "n": 0
-  },
-  {
-   "sector": "Energy & Oil",
-   "pct": 0.0,
-   "n": 0
-  },
-  {
-   "sector": "Financial Services",
-   "pct": 0.0,
-   "n": 0
-  },
-  {
-   "sector": "Education",
-   "pct": 0.3366251499107465,
+   "sector": "Unassigned",
+   "pct": 6.886822926348548e-06,
    "n": 1
   },
   {
-   "sector": "Tourism & Transport",
-   "pct": 0.0,
-   "n": 0
-  },
-  {
-   "sector": "Other",
-   "pct": 0.0,
-   "n": 0
-  },
-  {
-   "sector": "Unassigned",
-   "pct": 0.0,
-   "n": 0
-  },
-  {
    "sector": "Total",
-   "pct": 0.9993901503292107,
-   "n": 5
+   "pct": 0.9993970371521371,
+   "n": 6
   }
  ],
  "settings": {
@@ -1784,5 +1744,55 @@
  ],
  "prices_date": "2026-12-01",
  "prices_source": "TradingView scanner EGX daily close (same as report)",
+ "closes_7d": {
+  "MASR": [
+   [
+    "2026-12-01",
+    6.7
+   ]
+  ],
+  "TALM": [
+   [
+    "2026-12-01",
+    20.63
+   ]
+  ],
+  "ABUK": [
+   [
+    "2026-12-01",
+    70.5
+   ]
+  ],
+  "FWRY": [
+   [
+    "2026-12-01",
+    18.49
+   ]
+  ],
+  "ORAS": [
+   [
+    "2026-12-01",
+    782.52
+   ]
+  ],
+  "TMGH": [
+   [
+    "2026-12-01",
+    87
+   ]
+  ],
+  "GTWL": [
+   [
+    "2026-12-01",
+    120
+   ]
+  ],
+  "BIOC": [
+   [
+    "2026-12-01",
+    379.06
+   ]
+  ]
+ },
  "privacy": "money-masked"
 }
