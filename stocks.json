@@ -1,45 +1,27 @@
 {
- "updated": "2026-12-01T20:43:41+02:00",
+ "updated": "2026-12-02T10:13:06+02:00",
  "source": "EGX Trading Pro.xlsx",
  "dashboard": {
-  "closed": 51,
-  "win_rate": 0.6666666666666666,
-  "return_pct": 0.16045039425228572,
-  "open_trades": 5,
+  "closed": 52,
+  "win_rate": 0.6730769230769231,
+  "return_pct": 0.16792980573492747,
+  "open_trades": 4,
   "attention": 3,
   "by_type": [
+   {
+    "name": "Weekly",
+    "trades": 28,
+    "win_pct": 0.7142857142857143,
+    "avg_r": 1.6852968087561528
+   },
    {
     "name": "Daily",
     "trades": 24,
     "win_pct": 0.625,
     "avg_r": 0.12031286645029889
-   },
-   {
-    "name": "Weekly",
-    "trades": 27,
-    "win_pct": 0.7037037037037037,
-    "avg_r": 1.6906426021252456
    }
   ],
   "by_exit": [
-   {
-    "name": "Target reached",
-    "trades": 16,
-    "win_pct": 1,
-    "avg_r": 3.378783895568206
-   },
-   {
-    "name": "Stop hit",
-    "trades": 11,
-    "win_pct": 0,
-    "avg_r": -1.4958699280273897
-   },
-   {
-    "name": "Trailing stop",
-    "trades": 6,
-    "win_pct": 1,
-    "avg_r": 1.5955104948431085
-   },
    {
     "name": "Time-based exit",
     "trades": 7,
@@ -53,110 +35,98 @@
     "avg_r": 0.22284751327149044
    },
    {
-    "name": "Rule-based exit",
-    "trades": 0,
-    "win_pct": null,
-    "avg_r": null
+    "name": "Target reached",
+    "trades": 17,
+    "win_pct": 1.0,
+    "avg_r": 3.2706766304048203
+   },
+   {
+    "name": "Stop hit",
+    "trades": 11,
+    "win_pct": 0.0,
+    "avg_r": -1.4958699280273897
+   },
+   {
+    "name": "Trailing stop",
+    "trades": 6,
+    "win_pct": 1.0,
+    "avg_r": 1.5955104948431085
    }
   ],
   "by_month": [
    {
-    "name": "2026-03-01",
+    "name": "2026-03",
     "trades": 3,
     "win_pct": 0.6666666666666666,
     "avg_r": 0.4939853509686412
    },
    {
-    "name": "2026-04-01",
+    "name": "2026-04",
     "trades": 31,
     "win_pct": 0.7096774193548387,
     "avg_r": 0.7021856093436564
    },
    {
-    "name": "2026-05-01",
+    "name": "2026-05",
     "trades": 6,
     "win_pct": 0.6666666666666666,
     "avg_r": 0.01310353334341501
    },
    {
-    "name": "2026-06-01",
-    "trades": 0,
-    "win_pct": null,
-    "avg_r": null
-   },
-   {
-    "name": "2026-07-01",
+    "name": "2026-07",
     "trades": 3,
     "win_pct": 0.3333333333333333,
     "avg_r": 5.586367241664223
    },
    {
-    "name": "2026-08-01",
+    "name": "2026-08",
     "trades": 5,
     "win_pct": 0.6,
     "avg_r": 0.012738365109375316
    },
    {
-    "name": "2026-09-01",
+    "name": "2026-09",
     "trades": 1,
-    "win_pct": 1,
+    "win_pct": 1.0,
     "avg_r": 7.567283950617288
    },
    {
-    "name": "2026-10-01",
-    "trades": 0,
-    "win_pct": null,
-    "avg_r": null
-   },
-   {
-    "name": "2026-11-01",
-    "trades": 2,
-    "win_pct": 0.5,
-    "avg_r": 0.4082252042061084
-   },
-   {
-    "name": "2026-12-01",
-    "trades": 0,
-    "win_pct": null,
-    "avg_r": null
-   },
-   {
-    "name": "2027-01-01",
-    "trades": 0,
-    "win_pct": null,
-    "avg_r": null
-   },
-   {
-    "name": "2027-02-01",
-    "trades": 0,
-    "win_pct": null,
-    "avg_r": null
+    "name": "2026-11",
+    "trades": 3,
+    "win_pct": 0.6666666666666666,
+    "avg_r": 0.7858035987342884
    }
   ],
   "by_stock": [
    {
     "name": "NIPH",
     "trades": 3,
-    "win_pct": 1,
+    "win_pct": 1.0,
     "avg_r": 7.5774514710239655
    },
    {
     "name": "GTWL",
     "trades": 3,
-    "win_pct": 1,
+    "win_pct": 1.0,
     "avg_r": 2.171148483880323
    },
    {
     "name": "KORA",
     "trades": 1,
-    "win_pct": 1,
+    "win_pct": 1.0,
     "avg_r": 7.567283950617288
    },
    {
     "name": "AMES",
     "trades": 1,
-    "win_pct": 1,
+    "win_pct": 1.0,
     "avg_r": 13.256763398316417
+   },
+   {
+    "name": "FWRY",
+    "trades": 1,
+    "win_pct": 1.0,
+    "avg_r": 1.5409603877906484
    },
    {
     "name": "NINH",
@@ -179,8 +149,20 @@
    {
     "name": "MILS",
     "trades": 1,
-    "win_pct": 1,
+    "win_pct": 1.0,
     "avg_r": 1.4300919913419938
+   },
+   {
+    "name": "ORHD",
+    "trades": 1,
+    "win_pct": 1.0,
+    "avg_r": 0.852898189669488
+   },
+   {
+    "name": "DTPP",
+    "trades": 1,
+    "win_pct": 1.0,
+    "avg_r": 0.7122564057615295
    },
    {
     "name": "COMI",
@@ -189,57 +171,39 @@
     "avg_r": 0.14284723297204888
    },
    {
-    "name": "ORAS",
-    "trades": 3,
-    "win_pct": 0.6666666666666666,
-    "avg_r": -0.15899871569261811
-   },
-   {
-    "name": "ORHD",
+    "name": "SEIG",
     "trades": 1,
-    "win_pct": 1,
-    "avg_r": 0.852898189669488
-   },
-   {
-    "name": "DTPP",
-    "trades": 1,
-    "win_pct": 1,
-    "avg_r": 0.7122564057615295
+    "win_pct": 1.0,
+    "avg_r": 0.7427820440138104
    },
    {
     "name": "PHDC",
     "trades": 2,
-    "win_pct": 1,
+    "win_pct": 1.0,
     "avg_r": 0.33847600604318195
    },
    {
     "name": "GOUR",
     "trades": 2,
-    "win_pct": 1,
+    "win_pct": 1.0,
     "avg_r": 0.366805899439425
-   },
-   {
-    "name": "SEIG",
-    "trades": 1,
-    "win_pct": 1,
-    "avg_r": 0.7427820440138104
    },
    {
     "name": "EPPK",
     "trades": 1,
-    "win_pct": 1,
+    "win_pct": 1.0,
     "avg_r": 0.09279959718026153
    },
    {
     "name": "SCEM",
     "trades": 1,
-    "win_pct": 0,
+    "win_pct": 0.0,
     "avg_r": -0.022073578595316175
    },
    {
     "name": "FERC",
     "trades": 1,
-    "win_pct": 0,
+    "win_pct": 0.0,
     "avg_r": -0.07932274150527635
    },
    {
@@ -249,16 +213,22 @@
     "avg_r": -0.34055710558268476
    },
    {
+    "name": "EFIH",
+    "trades": 1,
+    "win_pct": 0.0,
+    "avg_r": -0.3502898550724611
+   },
+   {
     "name": "OCPH",
     "trades": 2,
     "win_pct": 0.5,
     "avg_r": -0.16034283119529238
    },
    {
-    "name": "EFIH",
-    "trades": 1,
-    "win_pct": 0,
-    "avg_r": -0.3502898550724611
+    "name": "ORAS",
+    "trades": 3,
+    "win_pct": 0.6666666666666666,
+    "avg_r": -0.15899871569261811
    },
    {
     "name": "CAED",
@@ -267,27 +237,27 @@
     "avg_r": -0.5600750755010317
    },
    {
+    "name": "AFMC",
+    "trades": 1,
+    "win_pct": 0.0,
+    "avg_r": -1.9922783845567662
+   },
+   {
     "name": "EGTS",
     "trades": 2,
     "win_pct": 0.5,
     "avg_r": -0.5148121478096924
    },
    {
-    "name": "AFMC",
-    "trades": 1,
-    "win_pct": 0,
-    "avg_r": -1.9922783845567662
-   },
-   {
     "name": "SCTS",
     "trades": 2,
-    "win_pct": 0,
+    "win_pct": 0.0,
     "avg_r": -2.264954609636626
    },
    {
     "name": "ISPH",
     "trades": 1,
-    "win_pct": 0,
+    "win_pct": 0.0,
     "avg_r": -4.715876110028155
    }
   ]
@@ -306,7 +276,7 @@
    "risk_pct": 0.007971091663716663,
    "r_now": -4.471215853314955,
    "alerts": "AT/BELOW STOP TIME STOP",
-   "pct_equity": 0.2657030554572215,
+   "pct_equity": 0.26400149559103653,
    "sector": "Real Estate",
    "suggested_stop": 7.5058017999999995,
    "flag": "OVERSIZED STOP HIT",
@@ -325,7 +295,7 @@
    "risk_pct": 0.010098754497322428,
    "r_now": -0.8349086326402008,
    "alerts": "TIME STOP",
-   "pct_equity": 0.3366251499107465,
+   "pct_equity": 0.33446940561924415,
    "sector": "Education",
    "suggested_stop": 20.525199999999998,
    "flag": "OVERSIZED NEAR STOP",
@@ -344,29 +314,10 @@
    "risk_pct": 0.005182821350864722,
    "r_now": -3.262405611943169,
    "alerts": "AT/BELOW STOP TIME STOP",
-   "pct_equity": 0.17276071169549076,
+   "pct_equity": 0.17165435372392454,
    "sector": "Fertilizers & Chemicals",
    "suggested_stop": 75.8041129,
    "flag": "STOP HIT",
-   "price_date": "2026-12-01"
-  },
-  {
-   "n": 4,
-   "stock": "FWRY",
-   "type": "Weekly",
-   "entry_date": "2026-11-16",
-   "days_open": 15,
-   "entry": 17.604,
-   "stop": 17.075879999999998,
-   "target": 19.01232,
-   "current": 18.49,
-   "risk_pct": 0.004182629262442684,
-   "r_now": 1.6776490191623061,
-   "alerts": "TIME STOP",
-   "pct_equity": 0.13942097541475582,
-   "sector": "Fintech & Tech",
-   "suggested_stop": 17.565499999999997,
-   "flag": null,
    "price_date": "2026-12-01"
   },
   {
@@ -382,7 +333,7 @@
    "risk_pct": 0.0025464077355298828,
    "r_now": 0.5281828795357052,
    "alerts": null,
-   "pct_equity": 0.08488025785099608,
+   "pct_equity": 0.0843366854786643,
    "sector": "Industrial & Construction",
    "suggested_stop": 747.20458,
    "flag": null,
@@ -1562,6 +1513,29 @@
    "current": null,
    "exit_reason": "Stop hit",
    "risk_pct": 0.0026167029145037126
+  },
+  {
+   "n": 56,
+   "entry_date": "2026-11-16",
+   "exit_date": "2026-12-02",
+   "type": "Weekly",
+   "stock": "FWRY",
+   "setup": null,
+   "entry": 17.604,
+   "stop": 17.075879999999998,
+   "target": 19.01232,
+   "exit_price": 18.49,
+   "exit_reason": "Target reached",
+   "status": "Closed",
+   "days": 16,
+   "rr": null,
+   "ret": 0.046228811633719565,
+   "r": 1.5409603877906484,
+   "win": 1,
+   "alerts": null,
+   "notes": null,
+   "current": null,
+   "risk_pct": 0.004182629262442684
   }
  ],
  "watchlist": [
@@ -1641,33 +1615,33 @@
  "sectors": [
   {
    "sector": "Education",
-   "pct": 0.3366251499107465,
+   "pct": 0.33446940561924415,
    "n": 1
   },
   {
    "sector": "Real Estate",
-   "pct": 0.2657030554572215,
+   "pct": 0.26400149559103653,
    "n": 1
   },
   {
    "sector": "Fertilizers & Chemicals",
-   "pct": 0.17276071169549076,
+   "pct": 0.17165435372392454,
    "n": 1
   },
   {
    "sector": "Fintech & Tech",
-   "pct": 0.13942097541475582,
-   "n": 1
+   "pct": 0.0,
+   "n": 0
   },
   {
    "sector": "Industrial & Construction",
-   "pct": 0.08488025785099608,
+   "pct": 0.0843366854786643,
    "n": 1
   },
   {
    "sector": "Total",
-   "pct": 0.9993901503292107,
-   "n": 5
+   "pct": 0.8544619404128696,
+   "n": 4
   }
  ],
  "settings": {
@@ -1726,10 +1700,6 @@
   },
   {
    "ticker": "ABUK",
-   "status": "held"
-  },
-  {
-   "ticker": "FWRY",
    "status": "held"
   },
   {
