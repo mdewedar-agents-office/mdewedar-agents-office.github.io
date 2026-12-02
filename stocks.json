@@ -1556,7 +1556,7 @@
    "status": "ALREADY HOLDING",
    "date_added": "2026-11-19",
    "entered": null,
-   "notes": "EXAMPLE - overwrite with your own trade idea",
+   "notes": "",
    "current": 782.52,
    "current_date": "2026-12-01",
    "change_pct": -0.32
