@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T14:30:19+02:00",
+ "updated": "2026-12-02T14:45:20+02:00",
  "source": "EGX Trading Pro.xlsx",
  "dashboard": {
   "closed": 52,
   "win_rate": 0.6730769230769231,
   "return_pct": 0.16792980573492747,
   "open_trades": 4,
-  "attention": 3,
+  "attention": 4,
   "by_type": [
    {
     "name": "Weekly",
@@ -272,16 +272,16 @@
    "entry": 7.73794,
    "stop": 7.5058017999999995,
    "target": 8.6616,
-   "current": 6.71,
+   "current": 6.7,
    "risk_pct": 0.007971091663716663,
-   "r_now": -4.428138066031346,
+   "r_now": -4.471215853314955,
    "alerts": "AT/BELOW STOP TIME STOP",
    "pct_equity": 0.26400149559103653,
    "sector": "Real Estate",
    "suggested_stop": 7.5058017999999995,
    "flag": "OVERSIZED STOP HIT",
    "price_date": "2026-12-01",
-   "unreal_pct": -0.13284414198094066
+   "unreal_pct": -0.1341364755994489
   },
   {
    "n": 2,
@@ -292,16 +292,16 @@
    "entry": 21.16,
    "stop": 20.525199999999998,
    "target": 22.8528,
-   "current": 20.22,
+   "current": 20.28,
    "risk_pct": 0.010098754497322428,
-   "r_now": -1.4807813484562038,
+   "r_now": -1.3862633900441024,
    "alerts": "AT/BELOW STOP TIME STOP",
    "pct_equity": 0.33446940561924415,
    "sector": "Education",
    "suggested_stop": 20.525199999999998,
    "flag": "OVERSIZED STOP HIT",
    "price_date": "2026-12-01",
-   "unreal_pct": -0.04442344045368626
+   "unreal_pct": -0.041587901701323204
   },
   {
    "n": 3,
@@ -312,16 +312,16 @@
    "entry": 78.14857,
    "stop": 75.8041129,
    "target": 84.9528,
-   "current": 73.8,
+   "current": 70.58,
    "risk_pct": 0.005182821350864722,
-   "r_now": -1.8548302717929923,
+   "r_now": -3.2282825733940745,
    "alerts": "AT/BELOW STOP TIME STOP",
    "pct_equity": 0.17165435372392454,
    "sector": "Fertilizers & Chemicals",
    "suggested_stop": 75.8041129,
    "flag": "STOP HIT",
    "price_date": "2026-12-01",
-   "unreal_pct": -0.05564490815378975
+   "unreal_pct": -0.09684847720182221
   },
   {
    "n": 5,
@@ -332,16 +332,16 @@
    "entry": 770.314,
    "stop": 747.20458,
    "target": 831.93912,
-   "current": 765.2,
+   "current": 761,
    "risk_pct": 0.0025464077355298828,
-   "r_now": -0.22129503899275357,
+   "r_now": -0.4030391069961931,
    "alerts": null,
    "pct_equity": 0.0843366854786643,
    "sector": "Industrial & Construction",
    "suggested_stop": 747.20458,
-   "flag": null,
+   "flag": "NEAR STOP",
    "price_date": "2026-12-01",
-   "unreal_pct": -0.0066388511697826075
+   "unreal_pct": -0.012091173209885793
   }
  ],
  "history": [
@@ -1557,9 +1557,9 @@
    "date_added": "2026-11-19",
    "entered": null,
    "notes": "",
-   "current": 765.2,
+   "current": 761,
    "current_date": "2026-12-01",
-   "change_pct": -2.213361958799767
+   "change_pct": -2.750089454582628
   },
   {
    "priority": 3,
@@ -1575,9 +1575,9 @@
    "date_added": null,
    "entered": null,
    "notes": null,
-   "current": 86.01,
+   "current": 85.6,
    "current_date": "2026-12-01",
-   "change_pct": -1.1379310344827527
+   "change_pct": -1.609195402298857
   },
   {
    "priority": 2,
@@ -1593,9 +1593,9 @@
    "date_added": null,
    "entered": null,
    "notes": null,
-   "current": 113.04,
+   "current": 112.36,
    "current_date": "2026-12-01",
-   "change_pct": -5.7999999999999945
+   "change_pct": -6.366666666666668
   },
   {
    "priority": null,
@@ -1611,9 +1611,9 @@
    "date_added": null,
    "entered": null,
    "notes": null,
-   "current": 368.01,
+   "current": 369,
    "current_date": "2026-12-01",
-   "change_pct": -2.9151057880019025
+   "change_pct": -2.653933414235214
   }
  ],
  "sectors": [
@@ -1957,37 +1957,37 @@
  },
  "intraday": {
   "date": "2026-12-02",
-  "ts": "2026-12-02T14:30:19+02:00",
+  "ts": "2026-12-02T14:45:20+02:00",
   "source": "TradingView EGX (delayed ~15m)",
   "mode": "delayed_streaming_900",
   "prices": {
    "ABUK": {
-    "p": 73.8,
-    "chg": 4.680851063829783
+    "p": 70.58,
+    "chg": 0.11347517730496211
    },
    "BIOC": {
-    "p": 368.01,
-    "chg": -2.9151057880019025
+    "p": 369,
+    "chg": -2.653933414235214
    },
    "GTWL": {
-    "p": 113.04,
-    "chg": -5.7999999999999945
+    "p": 112.36,
+    "chg": -6.366666666666668
    },
    "MASR": {
-    "p": 6.71,
-    "chg": 0.1492537313432804
+    "p": 6.7,
+    "chg": 0
    },
    "ORAS": {
-    "p": 765.2,
-    "chg": -2.213361958799767
+    "p": 761,
+    "chg": -2.750089454582628
    },
    "TALM": {
-    "p": 20.22,
-    "chg": -1.9873969946679602
+    "p": 20.28,
+    "chg": -1.6965584100823943
    },
    "TMGH": {
-    "p": 86.01,
-    "chg": -1.1379310344827527
+    "p": 85.6,
+    "chg": -1.609195402298857
    }
   }
  },
